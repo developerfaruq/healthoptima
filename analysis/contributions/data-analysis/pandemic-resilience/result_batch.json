@@ -12,12 +12,12 @@
       "unit": "percentage points",
       "period": {
         "start": "2018-01-01",
-        "end": "2024-12-31"
+        "end": "2021-09-30"
       },
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system quarter",
-      "observations": 5936,
+      "observations": 3180,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "Acute minus pre-pandemic population-weighted mean",
       "weighting": "population_thousands",
@@ -43,12 +43,12 @@
       "unit": "percentage points",
       "period": {
         "start": "2018-01-01",
-        "end": "2024-12-31"
+        "end": "2021-09-30"
       },
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system quarter",
-      "observations": 5936,
+      "observations": 3180,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "Acute minus pre-pandemic population-weighted mean",
       "weighting": "population_thousands",
@@ -74,12 +74,12 @@
       "unit": "weeks",
       "period": {
         "start": "2018-01-01",
-        "end": "2024-12-31"
+        "end": "2021-09-30"
       },
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system quarter",
-      "observations": 5936,
+      "observations": 3180,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "Acute minus pre-pandemic population-weighted mean",
       "weighting": "population_thousands",
@@ -105,12 +105,12 @@
       "unit": "per 100,000 population",
       "period": {
         "start": "2018-01-01",
-        "end": "2024-12-31"
+        "end": "2021-09-30"
       },
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system quarter",
-      "observations": 5936,
+      "observations": 3180,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "Acute minus pre-pandemic population-weighted mean",
       "weighting": "population_thousands",
@@ -141,7 +141,7 @@
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system annual survey",
-      "observations": 1484,
+      "observations": 424,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "2024 minus 2018 population-weighted annual survey mean",
       "weighting": "population_thousands",
@@ -172,7 +172,7 @@
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system annual survey",
-      "observations": 1484,
+      "observations": 424,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "2024 minus 2018 population-weighted annual survey mean",
       "weighting": "population_thousands",
@@ -202,9 +202,9 @@
       },
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
-      "grain": "health-system quarter",
+      "grain": "country-year",
       "observations": 224,
-      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "denominator": "224 equally weighted country-year observations",
       "method": "Pearson correlation of unweighted country-year means",
       "weighting": "none; each country-year contributes equally",
       "source": {
@@ -233,9 +233,9 @@
       },
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
-      "grain": "health-system quarter",
+      "grain": "country-year",
       "observations": 224,
-      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "denominator": "224 equally weighted country-year observations",
       "method": "Pearson correlation of unweighted country-year means",
       "weighting": "none; each country-year contributes equally",
       "source": {
@@ -264,9 +264,9 @@
       },
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
-      "grain": "health-system quarter",
+      "grain": "country-year",
       "observations": 224,
-      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "denominator": "224 equally weighted country-year observations",
       "method": "Pearson correlation of unweighted country-year means",
       "weighting": "none; each country-year contributes equally",
       "source": {
@@ -293,11 +293,11 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "geography": "32 HealthOptima challenge countries",
+      "geography": "United Kingdom (highest among 32 challenge countries)",
       "filters": {},
-      "grain": "health-system annual survey",
+      "grain": "country",
       "observations": 32,
-      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "denominator": "32 country benchmarks; five equally weighted standardized components",
       "method": "Mean of five country z-scores: inverted ED performance, ICU occupancy, elective waits, vacancy and burnout",
       "weighting": "Each component receives equal weight after country-level population weighting",
       "source": {
@@ -327,7 +327,7 @@
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system quarter",
-      "observations": 5936,
+      "observations": 3604,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "Post-pandemic minus pre-pandemic population-weighted mean",
       "weighting": "population_thousands",
@@ -358,7 +358,7 @@
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system quarter",
-      "observations": 5936,
+      "observations": 3604,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "Post-pandemic minus pre-pandemic population-weighted mean",
       "weighting": "population_thousands",
@@ -389,7 +389,7 @@
       "geography": "32 HealthOptima challenge countries",
       "filters": {},
       "grain": "health-system quarter",
-      "observations": 5936,
+      "observations": 3604,
       "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
       "method": "Post-pandemic minus pre-pandemic population-weighted mean",
       "weighting": "population_thousands",
@@ -411,7 +411,7 @@
   "recommendations": [
     {
       "id": "R-01",
-      "problem": "Post-pandemic ED performance and elective waits remain below the pre-pandemic baseline.",
+      "problem": "Post-pandemic ED performance remains below baseline and elective waits remain above baseline.",
       "evidenceIds": [
         "E-01",
         "E-02"
