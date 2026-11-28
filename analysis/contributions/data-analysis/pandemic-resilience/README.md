@@ -22,6 +22,6 @@ in this contribution folder. It does not modify the original datasets.
 
 ## Data note
 
-All analyses use the supplied datasets only. No data are simulated. The
-benchmark in Task D is a transparent descriptive index, not a clinical risk
-score or causal model.
+All analyses use the supplied official synthetic challenge dataset only. This
+contribution creates no additional simulated records. The benchmark in Task D
+is a transparent descriptive index, not a clinical risk score or causal model.

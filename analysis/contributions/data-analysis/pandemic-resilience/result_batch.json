@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "analysisVersion": "pandemic-resilience-v2",
+  "producedAt": "2026-11-28T20:14:56.063955Z",
+  "analyst": "Sindhu",
+  "results": [
+    {
+      "id": "A-01",
+      "question": "How did ICU pressure change in the acute pandemic?",
+      "metric": "ICU occupancy change",
+      "value": 9.652503417069568,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 5936,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Acute minus pre-pandemic population-weighted mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "A-02",
+      "question": "How did ED performance change in the acute pandemic?",
+      "metric": "ED four-hour performance change",
+      "value": -4.4339315639404475,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 5936,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Acute minus pre-pandemic population-weighted mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "A-03",
+      "question": "How did elective waits change in the acute pandemic?",
+      "metric": "Elective wait change",
+      "value": 5.304383196402609,
+      "unit": "weeks",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 5936,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Acute minus pre-pandemic population-weighted mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "A-04",
+      "question": "How did excess mortality change in the acute pandemic?",
+      "metric": "Excess mortality change",
+      "value": 29.062153696002525,
+      "unit": "per 100,000 population",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 5936,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Acute minus pre-pandemic population-weighted mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "B-01",
+      "question": "How did workforce vacancy change?",
+      "metric": "Vacancy-rate change",
+      "value": 1.7164793589613545,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-10-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system annual survey",
+      "observations": 1484,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "2024 minus 2018 population-weighted annual survey mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "workforce.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "B-02",
+      "question": "How did workforce burnout change?",
+      "metric": "Burnout-index change",
+      "value": 5.050630571051833,
+      "unit": "index points",
+      "period": {
+        "start": "2018-10-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system annual survey",
+      "observations": 1484,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "2024 minus 2018 population-weighted annual survey mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "workforce.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "C-01",
+      "question": "What is the association between spending and ED performance?",
+      "metric": "Pearson correlation: spending and ED performance",
+      "value": 0.4011496927680944,
+      "unit": "correlation coefficient",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 224,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Pearson correlation of unweighted country-year means",
+      "weighting": "none; each country-year contributes equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Correlation is descriptive and does not establish a causal spending effect."
+      ]
+    },
+    {
+      "id": "C-02",
+      "question": "What is the association between spending and elective waits?",
+      "metric": "Pearson correlation: spending and elective waits",
+      "value": -0.34872068256334765,
+      "unit": "correlation coefficient",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 224,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Pearson correlation of unweighted country-year means",
+      "weighting": "none; each country-year contributes equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Correlation is descriptive and does not establish a causal spending effect."
+      ]
+    },
+    {
+      "id": "C-03",
+      "question": "What is the association between spending and mortality?",
+      "metric": "Pearson correlation: spending and mortality",
+      "value": 0.3263240266229025,
+      "unit": "correlation coefficient",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 224,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Pearson correlation of unweighted country-year means",
+      "weighting": "none; each country-year contributes equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Correlation is descriptive and does not establish a causal spending effect."
+      ]
+    },
+    {
+      "id": "D-01",
+      "question": "Which country has the highest 2024 operational-pressure score?",
+      "metric": "Highest operating-pressure benchmark score",
+      "value": 1.3237900736589645,
+      "unit": "standardized index",
+      "period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system annual survey",
+      "observations": 32,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Mean of five country z-scores: inverted ED performance, ICU occupancy, elective waits, vacancy and burnout",
+      "weighting": "Each component receives equal weight after country-level population weighting",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; workforce.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Descriptive benchmark only; it is not a validated clinical risk score or quality ranking."
+      ]
+    },
+    {
+      "id": "E-01",
+      "question": "Has ED performance returned to baseline?",
+      "metric": "Post-pandemic ED performance gap",
+      "value": -12.977037320947588,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 5936,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Post-pandemic minus pre-pandemic population-weighted mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "E-02",
+      "question": "Have elective waits returned to baseline?",
+      "metric": "Post-pandemic elective-wait gap",
+      "value": 3.1644630295499887,
+      "unit": "weeks",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 5936,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Post-pandemic minus pre-pandemic population-weighted mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    },
+    {
+      "id": "E-03",
+      "question": "Has excess mortality returned to baseline?",
+      "metric": "Post-pandemic excess-mortality gap",
+      "value": 10.571146738738435,
+      "unit": "per 100,000 population",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "32 HealthOptima challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 5936,
+      "denominator": "Covered population in thousands for weighted measures; patient denominator is not provided",
+      "method": "Post-pandemic minus pre-pandemic population-weighted mean",
+      "weighting": "population_thousands",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Synthetic aggregated records do not establish patient-level performance or causation."
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "R-01",
+      "problem": "Post-pandemic ED performance and elective waits remain below the pre-pandemic baseline.",
+      "evidenceIds": [
+        "E-01",
+        "E-02"
+      ],
+      "metric": "Post-pandemic recovery gap",
+      "priority": "high",
+      "priorityRationale": "The observed service gaps persist across the post-pandemic period.",
+      "rule": "Prioritise review where ED performance and waits remain worse than baseline.",
+      "proposedAction": "Monitor ED performance, elective waits and excess mortality together each quarter.",
+      "expectedBenefit": "Earlier identification of systems requiring operational review.",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "fact_health_performance.csv; health_system.csv; date.csv",
+        "version": "SHA-256: country b8d0a646; date d96c5d6a; health_system 32053d23; performance 81708649; workforce 6fed8883",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "The selected indicators remain available at quarterly frequency."
+      ],
+      "limitations": [
+        "This is an operational recommendation, not a causal-effect estimate."
+      ]
+    }
+  ]
+}

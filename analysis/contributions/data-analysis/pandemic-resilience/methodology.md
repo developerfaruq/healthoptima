@@ -2,7 +2,7 @@
 
 ## Inputs and provenance
 
-The analysis uses the authorised synthetic challenge inputs placed locally in `data/raw/`: `country.csv`, `date.csv`, `health_system.csv`, `fact_health_performance.csv` and `workforce.csv`. Raw inputs are read only and are deliberately not committed to Git.
+The analysis uses the authorised **official synthetic challenge dataset** placed locally in `data/raw/`: `country.csv`, `date.csv`, `health_system.csv`, `fact_health_performance.csv` and `workforce.csv`. Raw inputs are read only and are deliberately not committed to Git. This contribution generated **no additional simulated records**.
 
 ## Grain and joins
 
@@ -10,14 +10,17 @@ Performance is at health-system-quarter grain. Workforce is at health-system-sur
 
 ## Calculations
 
-- Tasks A and E: population-weighted means by pandemic phase. For a metric `m`, the calculation is `sum(m × population_thousands) / sum(population_thousands)`.
-- Task B: population-weighted annual workforce means using the same formula.
-- Task C: Pearson correlations between country-year mean spending and outcome measures. These are descriptive associations only.
-- Task D: 2024 country pressure index. It averages five standardized measures: inverted ED four-hour performance, ICU occupancy, elective waits, vacancy rate and burnout index. Higher index values indicate greater operational pressure.
+- Task A: population-weighted health-system-quarter means are calculated for each pandemic phase, then acute-pandemic values are subtracted from pre-pandemic values. For metric `m`, the mean is `sum(m × population_thousands) / sum(population_thousands)`.
+- Task B: population-weighted annual health-system workforce-survey means use the same formula. The 2024 minus 2018 difference is reported.
+- Task C: first calculates unweighted country-year means from quarterly performance records. It then computes Pearson correlations between spending and outcome measures. These are descriptive associations only.
+- Task D: first calculates 2024 population-weighted country measures. It standardizes five components across countries: inverted ED four-hour performance, ICU occupancy, elective waits, vacancy rate and burnout. The benchmark is their equal-weight arithmetic mean. It is a descriptive benchmark, not a validated clinical risk score.
+- Task E: calculates population-weighted quarterly health-system means for the trajectory, and population-weighted phase means for the post-pandemic minus pre-pandemic recovery gaps.
+
+All calculations retain full floating-point precision. Values are rounded only when written to presentation CSVs, reports and charts.
 
 ## Checks
 
-The script produces five result sets, five charts and one JSON findings file. It confirms the expected 32-country benchmark and marks `simulated_data_used` as false in the result file. All generated working CSVs are written to `data/processed/data-analysis/`, which remains local and ignored by Git.
+The script produces five result sets, five charts, a summary JSON file and a schema-valid `result_batch.json`. Each structured result includes its unit, source identifier, period, aggregation method, weighting, grain, observations, denominator, assumptions and limitations. It confirms the expected 32-country benchmark and marks the provenance as `official_synthetic` and `additional_simulated_records_generated` as `false`. All generated working CSVs are written to `data/processed/data-analysis/`, which remains local and ignored by Git.
 
 ## Reproduction
 

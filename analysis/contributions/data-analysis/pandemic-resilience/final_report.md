@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-This analysis uses the supplied HealthOptima data from **2018 Q1 to 2024 Q4**: 5,936 health-performance records, 1,484 workforce records, 212 health systems, and 32 countries. All findings are descriptive. **No data were simulated.**
+This analysis uses the supplied **official synthetic HealthOptima challenge dataset** from **2018 Q1 to 2024 Q4**: 5,936 health-performance records, 1,484 workforce records, 212 health systems, and 32 countries. All findings are descriptive. **This contribution generated no additional simulated records.**
 
 The data show a clear pandemic shock followed by incomplete service recovery. During the acute pandemic, population-weighted ICU occupancy increased by **9.65 percentage points**, ED four-hour performance fell by **4.43 percentage points**, and elective waits increased by **5.31 weeks** relative to the pre-pandemic baseline. By the post-pandemic period, ED performance remained **12.98 percentage points below** the pre-pandemic level and elective waits remained **3.16 weeks higher**.
 
@@ -16,7 +16,7 @@ The data show a clear pandemic shock followed by incomplete service recovery. Du
 | `fact_health_performance.csv` | 5,936 | Service delivery, outcomes and spending indicators |
 | `workforce.csv` | 1,484 | Staffing, vacancy and burnout indicators |
 
-The analysis joins the fact tables to their country, system and date dimensions. Where health systems are combined, averages are weighted by each system's `population_thousands`. This prevents a small system from counting as much as a large one.
+The analysis joins the fact tables to their country, system and date dimensions. Tasks A, B, D and E use population-weighted averages based on each system's `population_thousands`; Task C uses unweighted country-year averages before calculating correlations. Calculations retain full precision and only final displayed values are rounded.
 
 ## Task A: Pandemic service pressure
 
@@ -25,7 +25,7 @@ The analysis joins the fact tables to their country, system and date dimensions.
 | ICU occupancy | 69.40% | 79.05% | +9.65 percentage points |
 | ED four-hour performance | 77.67% | 73.24% | -4.43 percentage points |
 | Elective waiting time | 10.08 weeks | 15.39 weeks | +5.31 weeks |
-| Excess mortality | -0.73 per 100k | 28.34 per 100k | +29.07 per 100k |
+| Excess mortality | -0.73 per 100k | 28.34 per 100k | +29.06 per 100k |
 
 **Finding:** The acute phase placed simultaneous pressure on critical-care capacity, emergency flow, planned care and mortality outcomes.
 
@@ -34,8 +34,8 @@ The analysis joins the fact tables to their country, system and date dimensions.
 | Metric | 2018 | 2024 | Change |
 |---|---:|---:|---:|
 | Doctors per 1,000 people | 1.69 | 1.77 | +0.08 |
-| Nurses per 1,000 people | 4.08 | 4.34 | +0.26 |
-| Vacancy rate | 8.40% | 10.11% | +1.71 percentage points |
+| Nurses per 1,000 people | 4.08 | 4.34 | +0.27 |
+| Vacancy rate | 8.40% | 10.11% | +1.72 percentage points |
 | Burnout index | 59.21 | 64.26 | +5.05 points |
 
 **Finding:** Staffing density improved slightly, but vacancy and burnout were still worse than the 2018 baseline. More staff alone did not fully remove workforce strain.
@@ -54,7 +54,7 @@ The analysis joins the fact tables to their country, system and date dimensions.
 
 The country benchmark combines five equally weighted standardized measures: low ED four-hour performance, ICU occupancy, elective waits, vacancy rate and burnout. A higher score means more operational pressure. It is a transparent descriptive comparison, **not** a clinical risk score.
 
-The highest pressure score in 2024 was for the **United Kingdom (1.39)**. Its observed values were 76.72% ED four-hour performance, 80.60% ICU occupancy, 15.49 elective-wait weeks, 13.59% vacancy and a 69.85 burnout index.
+The highest pressure score in 2024 was for the **United Kingdom (1.32)**. Its observed values were 76.62% ED four-hour performance, 80.37% ICU occupancy, 15.42 elective-wait weeks, 13.46% vacancy and a 69.84 burnout index.
 
 **Finding:** The benchmark identifies where several operational pressures appear together, so decision-makers can investigate the component measures rather than react to one number alone.
 
@@ -84,14 +84,14 @@ The highest pressure score in 2024 was for the **United Kingdom (1.39)**. Its ob
 - Population weighting represents the people covered by each health system, but it does not adjust for disease severity, age, data quality or local policy.
 - The Task D index uses equal weights chosen for a clear demonstration. It is useful for screening, not for clinical decisions or funding allocations.
 - Source datasets contain no stated clinical thresholds, so this report does not label any value as safe, unsafe or clinically acceptable.
-- No data are simulated. If simulated scenarios are added later, they must be kept in a separate file and clearly marked as simulated.
+- The official dataset is synthetic. This contribution generated no additional simulated records. Any future synthetic scenarios must be stored separately and clearly labelled.
 
 ## Files created
 
-- Processed CSV results: `processed_data/task_a_*.csv` through `processed_data/task_e_*.csv`
+- Processed CSV results: local `data/processed/data-analysis/task_a_*.csv` through `task_e_*.csv`
 - Visuals: `visualizations/task_a_*.png` through `visualizations/task_e_*.png`
-- Machine-readable findings: `reports/numerical_findings.json`
-- Reproducible code: `analysis/run_tasks_a_to_e.py`
+- Machine-readable findings: `result_batch.json` and `numerical_findings.json`
+- Reproducible code: `run_tasks_a_to_e.py`
 
 ## Hackathon presentation suggestion
 
