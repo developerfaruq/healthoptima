@@ -1,6 +1,6 @@
 # HealthOptima project instructions
 
-- Work within the requested phase. The full board report and functional analytics are subsequent milestones. Deployment, commits and pushes require explicit authorization.
+- Work within the requested phase. Keep the implemented Phase 1 analytics and simulator independently reproducible. The collaborative competition report is a separate deliverable. Deployment, commits and pushes require explicit authorization.
 - Start with docs/CHALLENGE_BRIEF.docx, docs/DATA_DICTIONARY.md and docs/DISCOVERY.md. Prioritise the official brief, analytical correctness, practical decisions and deadline feasibility when implementing a feature.
 - Treat data/raw as immutable. Run the Python audit after any workflow change that could affect parsing, grain or aggregation. Keep generated intermediates in data/processed. Do not format or rewrite source files.
 - Preserve region-quarter and annual region-survey grains. Use separate fact queries. Aggregate to a common grain before comparing. Record units, denominators, weighting, filters, period, source, assumptions and limitations.

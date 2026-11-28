@@ -2,36 +2,63 @@
 
 **Engineering a sustainable future** · ImpactForge · 10Alytics Global Hackathon 2026 · Health · SDG 12
 
-HealthOptima supports operational decisions about care capacity, recovery, workforce pressure and responsible resource use. Phase 0 supplies a decision workspace, evidence guide, audited source data, analyst handoff contracts and a runnable full-stack foundation. Reviewed findings, intervention calculations and report exports are later milestones.
+HealthOptima helps hospital managers review capacity against a historical baseline, inspect the evidence and export a proposed action for a board meeting. The waste simulator estimates resource and disposal-cost changes under explicit assumptions.
 
 ## Run locally
 
-Use Node 22.13 or later in the 22.x line and pnpm 10.4.1. The application, tests and build run from a fresh clone without datasets or Python. From the repository root run
+Use Node 22.13 or later in the 22.x line, pnpm 10.4.1 and Python 3.12. From the root, install the workspace and offline analysis dependencies. Place the five authorised CSVs and data dictionary at the paths in [Reproduce discovery](#reproduce-discovery).
 
 ```sh
 pnpm install --frozen-lockfile
+python3 -m venv .venv
+.venv/bin/pip install -r analysis/requirements.txt
+pnpm db:init
+pnpm data:ingest
+pnpm data:status
 pnpm dev
 ```
 
-Open http://127.0.0.1:5173. The workspace starts the API at http://127.0.0.1:3100/api/health and serves OpenAPI 3.1 at http://127.0.0.1:3100/api/openapi.json. The health check executes a SQLite query and returns HTTP 503 when the database is unavailable. Vite proxies requests from the shell to the API. Press Ctrl+C to stop the development group.
+Open http://127.0.0.1:5173/#overview. The default development database is `data/processed/healthoptima.sqlite`. For a different location, pass the same absolute path to each database command with `--db /absolute/path/file.sqlite` and set `SQLITE_PATH` to that path for the API. An old `.env` specifying `:memory:` must be updated to use the prepared database. Development listens on loopback. The shell and hypothetical simulator also work with just the frozen pnpm install and `pnpm dev`.
 
-Defaults work without an environment file. Copy .env.example to .env to customise HOST, PORT, NODE_ENV or SQLITE_PATH. Use an absolute filesystem path for a persistent SQLite file and create its parent directory first. Development listens on loopback by default.
+| Page                         | Review workflow                                                                                                                                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/#overview` or `/#capacity` | Select country and historical quarter. Switch measures, inspect the quarterly evidence and phase means, review the proposed action and generate a printable or downloadable management exhibit. |
+| `/#workforce`                | Inspect annual Q4 burnout and vacancies for a country or for all regional records.                                                                                                              |
+| `/#resources`                | Change waste quantity, unit, time basis, target, optional disposal cost and currency. Inspect monthly and annual outputs.                                                                       |
+| `/#evidence`                 | Inspect provenance categories and supplementary source status.                                                                                                                                  |
+| `/#benchmark`                | Planned peer benchmarking workflow.                                                                                                                                                             |
+
+The API runs on port 3100. See `/api/openapi.json` for the endpoint contract. `/api/health` checks service and SQLite connectivity; `/api/datasets/status` checks official data readiness. The default review compares the UK's last historical quarter with its 2019 mean. The country selector includes the full 32-country cohort. No live hospital capacity or patient data is used.
 
 ```sh
-pnpm typecheck
 pnpm lint
 pnpm format:check
+pnpm typecheck
 pnpm test
 pnpm build
-NODE_ENV=production pnpm start
+SQLITE_PATH="$PWD/data/processed/healthoptima.sqlite" NODE_ENV=production pnpm start
 ```
 
-The compiled server serves both the application and API on port 3100. Build the production image on a development machine or CI runner. For a local container smoke check use:
+Use Python 3 for the handoff tests. The full official acceptance tests run when the authorised CSVs, dictionary and Python virtual environment are present. Run `pnpm data:external` before the tests to also check the generated private extract contract. A clean checkout without private data skips the corresponding data-dependent cases.
+
+## Production initialization
+
+Build the image on a workstation or CI runner. Prepare the versioned aggregate database offline with the commands above. Supply an approved snapshot to the runtime as a read-only file. The application does no Excel or raw CSV preprocessing at startup. For a local container check, run from the repository root:
 
 ```sh
-docker build -t healthoptima:phase0 .
-docker run --rm --memory=512m -p 127.0.0.1:3100:3100 healthoptima:phase0
+docker build -t healthoptima:phase1 .
+docker run --rm --memory=512m --read-only -p 127.0.0.1:3100:3100 \
+  --mount "type=bind,src=$PWD/data/processed/healthoptima.sqlite,dst=/evidence/healthoptima.sqlite,readonly" \
+  -e SQLITE_PATH=/evidence/healthoptima.sqlite healthoptima:phase1
 ```
+
+On a host without persistent storage, provision the approved snapshot from a private artifact store into an ephemeral volume before starting each replica. Verify its artifact checksum and the five source hashes returned by the status endpoint. Mount it readable by the container's node user. Roll back by restarting with the previous verified artifact. The image contains code and static assets; the CSVs and private external extract remain outside the build context. Without a supplied path the production service uses memory and reports that official data awaits ingestion.
+
+## Supplementary evidence and analyst handoff
+
+Place the ERIC release under `data/external/nhs-eric/` and JMP workbooks under `data/external/who-unicef-jmp/`. `pnpm data:external` inspects those directories recursively and writes `data/processed/external-private.json` locally. Each source has its own extraction status. Clearance is pending for both collections. Private values have no public API route.
+
+Use the [analyst submission guide](analysis/templates/README.md) for CSV observations and JSON findings, references, charts, methods and recommendations. Validate the example with `pnpm analyst:validate analysis/templates/decision` or plain Python. The software derives its own metrics and can be reviewed independently of analyst contributions.
 
 ## Reproduce discovery
 
@@ -68,3 +95,5 @@ Start with the [requirements and workflow map](docs/DISCOVERY.md), [data quality
 The [Phase 0 completion report](docs/PHASE_0_REPORT.md) lists the deliverables, dependency versions, verification evidence and outstanding decisions.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for branch ownership, pull requests and analyst handoffs.
+
+The [Phase 1 review](docs/PHASE_1_REPORT.md) includes verified numerical results, screenshots, an example board exhibit and remaining work.

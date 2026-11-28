@@ -1,0 +1,4 @@
+id,metric,country,period,unit,value,category,source_id,method_id
+before,waste_baseline_kg,GBR,2024-01,kg,1000,hypothetical,demo,waste_model
+after,waste_remaining_kg,GBR,2024-01,kg,800,hypothetical,demo,waste_model
+avoided,waste_avoided_kg,GBR,2024-01,kg,200,hypothetical,demo,waste_model

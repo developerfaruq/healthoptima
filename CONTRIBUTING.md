@@ -1,5 +1,7 @@
 # Contributing to HealthOptima
 
+The ImpactForge team lead owns software, architecture, integration and deployment. Sindhu leads official dataset analysis and Avni leads supplementary analysis and sustainability research. Both analysts collaborate on interpretation, the competition report and presentation. The software calculates its own metrics from source inputs; analyst submissions support independent verification and interpretation.
+
 ## Branches and pull requests
 
 | Branch                   | Purpose                                      | Pull request base               |
@@ -44,3 +46,5 @@ pnpm build
 ```
 
 Before committing, inspect `git status --short --untracked-files=all`, `git diff` and `git diff --cached`. Stage only intended paths and check the staged diff again. Use `git check-ignore -v PATH` to identify the rule covering a local input. If a file or notebook includes a credential or raw data, remove it from the proposed change before sharing.
+
+For the Phase 1 CSV and JSON handoff, copy the [analyst template](analysis/templates/README.md). The template includes chart data, findings, references, recommendations and method notes, with a standalone Python validation command.

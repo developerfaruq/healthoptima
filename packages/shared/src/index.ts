@@ -5,11 +5,13 @@ const notes = z.array(label).min(1);
 export const categorySchema = z.enum([
   'official_synthetic',
   'observed_external',
+  'published_estimate',
   'user_operational',
   'hypothetical',
 ]);
 export const categoryLabels = {
   official_synthetic: 'Synthetic official challenge data',
+  published_estimate: 'Published external estimate',
   observed_external: 'Observed real-world external data',
   user_operational: 'User-supplied operational data',
   hypothetical: 'Hypothetical scenario estimate',
@@ -117,3 +119,5 @@ export type DataSource = z.infer<typeof sourceSchema>;
 export type AnalyticalResult = z.infer<typeof resultSchema>;
 export type Recommendation = z.infer<typeof recommendationSchema>;
 export type AnalyticalImport = z.infer<typeof importSchema>;
+export * from './capacity.js';
+export * from './sustainability.js';

@@ -2,7 +2,7 @@
 
 ## Runtime and processing
 
-One Express application serves a compiled React shell and a same-origin JSON API in production. Vite proxies API requests during development. The health route probes an embedded local SQLite database through Drizzle and the local libSQL driver. Default storage is in-memory for the initial service check. Set SQLITE_PATH to an existing directory plus filename for a persistent local database. Data ingestion, analytical queries and report generation are planned domains within the same process boundary.
+One Express application serves a compiled React shell and a same-origin JSON API in production. Vite proxies API requests during development. The health route probes an embedded local SQLite database through Drizzle and the local libSQL driver. Development defaults to the prepared aggregate database. Production accepts an explicit snapshot path and otherwise starts in memory. Set SQLITE_PATH to an existing directory plus filename for a persistent local database. Data ingestion, analytical queries and report generation are planned domains within the same process boundary.
 
 Python, Pandas and NumPy run offline to inspect the immutable raw inputs. SciPy is reserved for a justified statistical method. Heavy processing and building assets belong on a workstation or build runner. Future imports will prepare indexed SQLite tables or compact aggregates for bounded queries. Use a single process, precomputed summaries, limited group sizes and lazy-loaded ECharts series. Index future queries by metric, period, geography and analysis version. Dev servers, build toolchains and Python are excluded from the production runtime stages. The container starts one non-root Node process with a 192 MiB V8 old-space ceiling. This ceiling is only part of total memory use.
 
@@ -23,7 +23,7 @@ Python, Pandas and NumPy run offline to inspect the immutable raw inputs. SciPy 
 | Recommendations         | Versioned transparent rules, priority rationale and links to quantified evidence.                        |
 | Reporting               | Frozen analysis version, 3–5 findings, one board action, exhibits and methods.                           |
 
-Today only the health router, platform environment/database adapters and shared analytical schemas are executable on the backend. Introduce each domain's router, queries and measures when its first vertical slice lands. Cross-domain consumers use versioned results to preserve grain and provenance. Keep domain-specific calculations outside UI components.
+Phase 1 implements the health, dataset status, country catalogue, quarterly capacity and recovery, and annual workforce endpoints. Offline preprocessing validates both full panels and transactionally replaces the indexed aggregate snapshot. The executive exhibit and standalone waste simulator use the shared analytical functions. Introduce each domain's router, queries and measures when its first vertical slice lands. Cross-domain consumers use versioned results to preserve grain and provenance. Keep domain-specific calculations outside UI components.
 
 ## Version 1 result exchange
 
@@ -38,7 +38,7 @@ The executable specification is `packages/shared/src/index.ts`. An analyst submi
 | assumptions, limitations                            | Non-empty lists that explain what must hold and what the estimate can support.                                                                                                       |
 | scenario                                            | Mandatory for hypothetical results. Include formula and each named input's finite value, unit and full source. Sources can differ between inputs.                                    |
 
-Source categories are `official_synthetic`, `observed_external`, `user_operational` and `hypothetical`. Keep the primary result category with each value, including when different series share a chart. All estimates using assumed inputs take the hypothetical category. A recommendation has an ID, problem, evidenceIds, metric, priority, priorityRationale, rule, proposedAction, expectedBenefit, source, assumptions and limitations. Its evidence IDs must resolve within its batch. Report exports must retain categories, citations, methods and supporting result IDs per exhibit even when charts combine independent series.
+Source categories are `official_synthetic`, `observed_external`, `published_estimate`, `user_operational` and `hypothetical`. Keep the primary result category with each value, including when different series share a chart. All estimates using assumed inputs take the hypothetical category. A recommendation has an ID, problem, evidenceIds, metric, priority, priorityRationale, rule, proposedAction, expectedBenefit, source, assumptions and limitations. Its evidence IDs must resolve within its batch. Report exports must retain categories, citations, methods and supporting result IDs per exhibit even when charts combine independent series.
 
 Validate an analyst's candidate locally after building shared. The command exits nonzero on invalid JSON or a contract failure. Point the last argument to the candidate file.
 
@@ -58,7 +58,9 @@ The tests contain an isolated example including a hypothetical input. Schema val
 
 Keep exact release, attribution, terms, permission, coverage and processing history with each external dataset. Mark published estimates in the source/method description and reserve the observed category for genuine observed indicators. Never treat literature coefficients as local measurements. External sets can be presented beside the challenge scenario. No legitimate crosswalk between fictional regions and real hospitals has been supplied. Never infer a facility mapping. No patient records, private operator uploads or identifying free text belong in public demos.
 
-## Implementation sequence
+## Original implementation sequence
+
+The [Phase 1 review](PHASE_1_REPORT.md) records the delivered scope and remaining work.
 
 1. Re-run the audit, agree peer weights and return/similarity rules with analysts, and receive a reviewed official result batch. Implement a local transactional import, batch manifest and narrow read endpoints. Add query tests for panel coverage and official provenance.
 2. Complete capacity, recovery and country benchmarks first. Wire a selectable country/period to a lazy ECharts view, evidence detail and deterministic review recommendation. Validate against the offline table and capture the initial board exhibit.

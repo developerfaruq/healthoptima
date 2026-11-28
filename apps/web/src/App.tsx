@@ -1,3 +1,6 @@
+import { WasteSimulator } from './features/WasteSimulator';
+import { Workforce } from './features/Workforce';
+import { Executive } from './features/Executive';
 import { useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { healthSchema, categoryLabels } from '@healthoptima/shared';
@@ -6,9 +9,7 @@ import {
   Activity,
   ArrowRight,
   BookOpen,
-  ChevronRight,
   ClipboardList,
-  Database,
   Layers,
   LayoutDashboard,
   PanelTop,
@@ -20,8 +21,10 @@ import { workflows } from './workflows';
 const sourceNotes = {
   official_synthetic:
     'Fictional healthcare regions and simulated performance, spending and workforce records. Source: competition CSVs, 2018–2024.',
+  published_estimate:
+    'WHO/UNICEF JMP publishes estimates of facility service coverage. Local extracts are held pending redistribution clearance.',
   observed_external:
-    'Planned sources include JMP facility indicators, NHS ERIC and WHO waste research. Coverage, reuse terms and competition permission are pending.',
+    'NHS ERIC reports estates, waste, water and energy indicators. The local extract retains the reporting scope, units and experimental flags. Redistribution clearance is pending.',
   user_operational:
     'Aggregate records supplied by an operator, such as stock quantities, expiry dates and lead times. Public demonstrations require cleared inputs.',
   hypothetical:
@@ -69,62 +72,16 @@ function Evidence() {
     </>
   );
 }
-function Overview() {
-  return (
-    <>
-      <h1>Decision workspace</h1>
-      <p className="intro">Choose the operational question you need to answer.</p>
-      <section className="period" aria-labelledby="period-title">
-        <div className="period-heading">
-          <div>
-            <span className="caption">Official challenge scenario</span>
-            <h2 id="period-title">Pandemic shock &amp; recovery</h2>
-          </div>
-          <span className="year">2018 – 2024</span>
-        </div>
-        <div className="phases">
-          {[
-            ['Pre-pandemic', '2018 Q1 – 2020 Q1'],
-            ['Acute pandemic', '2020 Q2 – 2021 Q3'],
-            ['Recovery', '2021 Q4 – 2022 Q4'],
-            ['Post-pandemic', '2023 Q1 – 2024 Q4'],
-          ].map(([name, range]) => (
-            <div key={name}>
-              <strong>{name}</strong>
-              <small>{range}</small>
-            </div>
-          ))}
-        </div>
-        <span className="period-source">
-          <Database size={14} /> Synthetic official challenge data · date.csv
-        </span>
-      </section>
-      <h2 className="group-heading">Decision pathways</h2>
-      <div className="pathways">
-        {workflows.map((w) => (
-          <a className="path" key={w.id} href={'#' + w.id}>
-            <div className={'symbol ' + w.id}>
-              <w.icon size={21} />
-            </div>
-            <div>
-              <small>{w.owner}</small>
-              <h3>{w.title}</h3>
-              <p>{w.question}</p>
-            </div>
-            <ChevronRight className="arrow" size={17} />
-          </a>
-        ))}
-      </div>
-    </>
-  );
-}
 export function App() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash.slice(1));
   const selected = workflows.find((w) => w.id === hash);
-  const page = selected?.id ?? (hash === 'evidence' ? hash : 'overview');
+  const page =
+    selected?.id === 'capacity'
+      ? 'overview'
+      : (selected?.id ?? (hash === 'evidence' ? hash : 'overview'));
   const navigation = [
-    { id: 'overview', title: 'Workspace overview', icon: LayoutDashboard },
-    ...workflows,
+    { id: 'overview', title: 'Executive overview', icon: LayoutDashboard },
+    ...workflows.filter((w) => w.id !== 'capacity'),
     { id: 'evidence', title: 'Evidence guide', icon: BookOpen },
   ];
   return (
@@ -180,7 +137,11 @@ export function App() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.16 }}
               >
-                {selected ? (
+                {selected?.id === 'resources' ? (
+                  <WasteSimulator />
+                ) : selected?.id === 'workforce' ? (
+                  <Workforce />
+                ) : selected && selected.id !== 'capacity' ? (
                   <>
                     <a href="#overview" className="back">
                       Workspace overview
@@ -203,15 +164,15 @@ export function App() {
                     <Card className="empty">
                       <ClipboardList size={23} />
                       <div>
-                        <h3>Awaiting reviewed findings</h3>
-                        <p>Results will appear after an analyst import has been reviewed.</p>
+                        <h3>Planned analysis</h3>
+                        <p>This decision pathway is documented for a later release.</p>
                       </div>
                     </Card>
                   </>
                 ) : page === 'evidence' ? (
                   <Evidence />
                 ) : (
-                  <Overview />
+                  <Executive />
                 )}
                 {page !== 'evidence' && (
                   <a href="#evidence" className="guide">

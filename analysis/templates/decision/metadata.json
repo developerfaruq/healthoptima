@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "analysisVersion": "demo-1",
+  "analyst": "ImpactForge example",
+  "references": [
+    {
+      "id": "demo",
+      "title": "Hypothetical waste scenario",
+      "locator": "analysis/templates/decision/metadata.json",
+      "version": "demo-1",
+      "category": "hypothetical",
+      "clearance": "example"
+    }
+  ],
+  "methods": [
+    {
+      "id": "waste_model",
+      "formula": "Avoided kg = 1000 kg/month × 20%. Remaining kg = 1000 kg minus avoided kg.",
+      "grain": "One illustrative site-month",
+      "denominator": "1000 kg of example waste",
+      "weighting": "Single scenario",
+      "assumptions": "Constant monthly baseline and achievable target",
+      "limitations": "Illustrative inputs and geography; no measured facility outcome."
+    }
+  ],
+  "findings": [
+    {
+      "id": "waste_finding",
+      "observationIds": ["avoided"],
+      "interpretation": "The example projects 200 kg of avoided waste in one month."
+    }
+  ],
+  "charts": [
+    {
+      "id": "waste_comparison",
+      "title": "Hypothetical baseline and remaining waste",
+      "observationIds": ["before", "after"]
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "review",
+      "observationIds": ["avoided"],
+      "action": "Review avoidable purchasing and verify the baseline before a trial.",
+      "owner": "Sustainability officer",
+      "monitor": "Measured waste kg/month",
+      "expectedBenefit": "Identify avoidable disposal subject to safe handling.",
+      "limitations": "The estimate depends on the assumed reduction."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ export function openDatabase(path: string) {
   });
   const db = drizzle(client);
   return {
+    db,
     probe: async () => {
       await db.get(sql`select 1`);
     },
