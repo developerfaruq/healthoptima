@@ -70,6 +70,14 @@ export function Exhibit({ review: r }: { review: CapacityReview }) {
           <dt>Potential benefit</dt>
           <dd>{a.benefit}</dd>
         </dl>
+        {(r.proposals ?? []).slice(1).map((p) => (
+          <p key={p.metric}>
+            <b>
+              {p.priority} priority · {p.problem}.
+            </b>{' '}
+            {p.action} Owner · {p.owner}. Monitor · {p.indicator}.
+          </p>
+        ))}
         <h3>Evidence and limitations</h3>
         <p>
           {r.context.method} The selected quarter covers {r.current.observations} region-quarter

@@ -731,3 +731,48 @@ th {
     display: none;
   }
 }
+
+.nav-group {
+  display: grid;
+  gap: 0.125rem;
+}
+.nav-group .nav-label {
+  margin-top: 0.75rem;
+}
+@media (max-width: 760px) {
+  .nav-group {
+    display: contents;
+  }
+  aside nav {
+    overflow-x: auto;
+  }
+  aside nav a {
+    flex-shrink: 0;
+  }
+}
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.check-label input {
+  width: auto;
+}
+.kpi .gap-adverse {
+  color: #9d3a27;
+}
+.kpi .gap-favorable {
+  color: #116857;
+}
+.kpi .mini-trend {
+  display: flex;
+  align-items: end;
+  gap: 0.25rem;
+  height: 1.25rem;
+  margin-top: 0.5rem;
+}
+.mini-trend i {
+  width: 0.45rem;
+  background: #197666;
+  border-radius: 0.12rem;
+}

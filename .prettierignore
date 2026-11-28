@@ -7,3 +7,14 @@ data
 pnpm-lock.yaml
 docs/DATA_DICTIONARY.md
 docs/DATA_AUDIT.md
+# Preserve reviewed analyst handoffs byte-for-byte across contribution branches.
+analysis/contributions/data-analysis/pandemic-resilience/README.md
+analysis/contributions/data-analysis/pandemic-resilience/findings.md
+analysis/contributions/data-analysis/pandemic-resilience/final_report.md
+analysis/contributions/data-analysis/pandemic-resilience/numerical_findings.json
+analysis/contributions/data-analysis/pandemic-resilience/result_batch.json
+analysis/contributions/data-analysis/official-brief-followup/README.md
+analysis/contributions/data-analysis/official-brief-followup/findings.md
+analysis/contributions/data-analysis/official-brief-followup/methodology.md
+analysis/contributions/data-analysis/official-brief-followup/numerical_findings.json
+analysis/contributions/data-analysis/official-brief-followup/result_batch.json

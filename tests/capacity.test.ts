@@ -9,6 +9,7 @@ import {
   recordMean,
   reviewSchema,
   decisionSummary,
+  intelligenceResponse,
 } from '../packages/shared/src/index.js';
 import { createApp } from '../apps/api/src/app.js';
 import { openDatabase } from '../apps/api/src/platform/database.js';
@@ -84,6 +85,43 @@ describe.skipIf(!officialAvailable)('fresh official import and HTTP results', ()
     );
     expect(peak.year).toBe(2022);
     expect(peak.burnout_index).toBeCloseTo(72.26, 3);
+  });
+  it('serves each official challenge view at the intended comparison grain', async () => {
+    const view = async (name: string) =>
+      intelligenceResponse.parse(
+        (
+          await request(app)
+            .get('/api/intelligence/' + name)
+            .expect(200)
+        ).body,
+      );
+    const recovery = await view('recovery');
+    expect(recovery.findings.join(' ')).toContain('2023 Q1');
+    expect(recovery.tables.find((t) => t.id === 'icu_change')?.rows).toHaveLength(32);
+    const benchmark = await view('benchmark');
+    expect(benchmark.findings[0]).toContain('5 of 32');
+    expect(benchmark.tables.find((t) => t.id === 'five_country_waits')?.rows).toHaveLength(60);
+    const uk = benchmark.tables[0]?.rows.find((r) => r.group === 'UK' && r.period === '2024');
+    const baseline = benchmark.tables[0]?.rows.find((r) => r.group === 'UK 2019 baseline');
+    expect((uk?.value ?? 0) - (baseline?.value ?? 0)).toBeCloseTo(7.695833, 5);
+    const spending = await view('expenditure');
+    const eu = spending.tables
+      .find((t) => t.id === 'full_spend')
+      ?.rows.find((r) => r.group === 'EU peers');
+    expect(eu?.countries).toBe(10);
+    expect(eu?.value).toBeCloseTo(5537.091518, 5);
+    const workforce = await view('workforce');
+    expect(workforce.pairing).toEqual({ observations: 1484, pearson: expect.closeTo(0.579804, 6) });
+    const filtered = await view('workforce?country=GBR&year=2024');
+    expect(filtered.pairing.observations).toBe(12);
+    expect(filtered.surveys.every((r) => r.year === 2024 && r.iso3 === 'GBR')).toBe(true);
+    await request(app).get('/api/intelligence/workforce?year=2020&year=2021').expect(400);
+    await request(app).get('/api/intelligence/workforce?country=ZZZ').expect(404);
+    await request(app).get('/api/intelligence/recovery?year=2020').expect(400);
+    await request(app).get('/api/intelligence/sustainability').expect(404);
+    const disease = await view('disease');
+    expect(disease.tables.map((t) => t.rows.length)).toEqual([42, 42, 28]);
+    expect(disease.tables[1]?.unit).toContain('age-adjusted');
   });
   it('scopes baseline, chart, recommendation and exhibit to the selected geography and quarter', async () => {
     const r = reviewSchema.parse(

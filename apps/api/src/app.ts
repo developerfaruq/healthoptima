@@ -1,3 +1,4 @@
+import { intelligenceRouter } from './domains/intelligence/router.js';
 import { capacityRouter } from './domains/capacity/router.js';
 import type { openDatabase } from './platform/database.js';
 import express from 'express';
@@ -13,7 +14,10 @@ export function createApp(
   app.disable('x-powered-by');
   app.use('/api/health', healthRouter(probe));
   app.get('/api/openapi.json', (_req, res) => res.json(openapi));
-  if (database) app.use('/api', capacityRouter(database));
+  if (database) {
+    app.use('/api/intelligence', intelligenceRouter(database));
+    app.use('/api', capacityRouter(database));
+  }
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Unknown API route' }));
   if (webRoot) app.use(express.static(webRoot));
   return app;

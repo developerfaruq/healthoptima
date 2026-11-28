@@ -121,3 +121,5 @@ export type Recommendation = z.infer<typeof recommendationSchema>;
 export type AnalyticalImport = z.infer<typeof importSchema>;
 export * from './capacity.js';
 export * from './sustainability.js';
+export * from './intelligence.js';
+export * from './inventory.js';

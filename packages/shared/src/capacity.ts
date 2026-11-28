@@ -65,39 +65,39 @@ export function buildReview(series: Quarter[], persistence: number) {
   if (!current) throw new Error('Missing quarter');
   const adverse = (r: Quarter, k: Metric) =>
     (r[k] - baseline[k]) * (k === 'ed_4hr_pct' ? -1 : 1) > 1e-8;
-  const metric = metricKeys.find((k) => adverse(current, k));
-  const fields = metric
-    ? actions[metric]
-    : {
-        problem: 'No adverse gap on the three measures',
-        why: 'The selected quarter meets or improves on its 2019 comparison in the chosen directions.',
-        action: 'Continue quarterly monitoring and check local variation.',
-        owner: 'Hospital operations manager',
-        benefit: 'Detect emerging pressure earlier.',
-        indicator: 'Elective waits, ED performance and ICU occupancy',
-      };
   const recent = series.filter((q) => q.period >= '2020 Q1').slice(-persistence);
-  const priority = metric
-    ? recent.length === persistence && recent.every((q) => adverse(q, metric))
-      ? 'High'
-      : 'Medium'
-    : 'Routine';
-  return {
-    baseline,
-    current,
-    recommendation: {
+  function recommendation(metric: Metric | null) {
+    const fields = metric
+      ? actions[metric]
+      : {
+          problem: 'No adverse gap on the three measures',
+          why: 'The selected quarter meets or improves on its 2019 comparison in the chosen directions.',
+          action: 'Continue quarterly monitoring and check local variation.',
+          owner: 'Hospital operations manager',
+          benefit: 'Detect emerging pressure earlier.',
+          indicator: 'Elective waits, ED performance and ICU occupancy',
+        };
+    const priority = metric
+      ? recent.length === persistence && recent.every((q) => adverse(q, metric))
+        ? 'High'
+        : 'Medium'
+      : 'Routine';
+    return {
       ...fields,
-      metric: metric ?? null,
+      metric,
       priority,
       persistence,
-      rule: 'Review adverse gaps in this order: elective waits, ED four-hour performance, ICU occupancy. High priority requires consecutive adverse quarters.',
+      rule: 'The headline review prioritizes elective waits, then ED performance, then ICU occupancy. High priority requires consecutive adverse quarters.',
       limitations:
         'Regional means conceal local variation. These comparisons cannot establish causes, patients waiting or the effect of an intervention.',
       assumptions:
         'Calendar 2019 is the reference period. Direction and persistence are management review assumptions.',
-    },
-  };
+    };
+  }
+  const proposals = metricKeys.filter((key) => adverse(current, key)).map(recommendation);
+  return { baseline, current, recommendation: proposals[0] ?? recommendation(null), proposals };
 }
+
 export const countrySchema = z.object({ iso3: z.string(), name: z.string() });
 export const contextSchema = z.object({
   category: z.literal('official_synthetic'),
@@ -110,26 +110,28 @@ export const catalogSchema = z.object({
   periods: z.array(z.string()),
   context: contextSchema,
 });
+const capacityProposal = z.object({
+  metric: z.enum(['elective_wait_weeks', 'ed_4hr_pct', 'icu_occupancy_pct']).nullable(),
+  problem: z.string(),
+  why: z.string(),
+  action: z.string(),
+  owner: z.string(),
+  benefit: z.string(),
+  indicator: z.string(),
+  priority: z.string(),
+  persistence: z.number(),
+  rule: z.string(),
+  assumptions: z.string(),
+  limitations: z.string(),
+});
 export const reviewSchema = z.object({
   country: countrySchema,
   context: contextSchema,
   series: z.array(quarterSchema).min(1),
   current: quarterSchema,
   baseline: valuesSchema.extend({ observations: z.number() }),
-  recommendation: z.object({
-    metric: z.enum(['elective_wait_weeks', 'ed_4hr_pct', 'icu_occupancy_pct']).nullable(),
-    problem: z.string(),
-    why: z.string(),
-    action: z.string(),
-    owner: z.string(),
-    benefit: z.string(),
-    indicator: z.string(),
-    priority: z.string(),
-    persistence: z.number(),
-    rule: z.string(),
-    assumptions: z.string(),
-    limitations: z.string(),
-  }),
+  recommendation: capacityProposal,
+  proposals: z.array(capacityProposal).optional(),
 });
 export type CapacityReview = z.infer<typeof reviewSchema>;
 export function decisionSummary(r: CapacityReview) {
@@ -154,6 +156,12 @@ export function decisionSummary(r: CapacityReview) {
     `Persistence setting: ${a.persistence} quarters.`,
     a.assumptions,
     a.limitations,
+    ...(r.proposals ?? [])
+      .slice(1)
+      .map(
+        (p) =>
+          `Additional proposed review: ${p.problem} (${p.priority}). ${p.action} Owner: ${p.owner}. Monitor: ${p.indicator}.`,
+      ),
     r.context.method,
     `Region-quarter observations: ${r.current.observations} selected, ${r.baseline.observations} baseline.`,
     `Source: ${r.context.source} | release ${r.context.version}`,

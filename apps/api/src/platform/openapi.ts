@@ -2,6 +2,8 @@ import { z } from 'zod';
 import {
   catalogSchema,
   healthSchema,
+  intelligenceResponse,
+  intelligenceView,
   recoverySchema,
   reviewSchema,
   workforceSchema,
@@ -85,6 +87,26 @@ export const openapi = {
       'Regional-record means by pandemic phase over the complete series',
       recoverySchema,
       [country],
+    ),
+    '/api/intelligence/{view}': read(
+      'intelligence',
+      'Official challenge comparisons and paired workforce evidence',
+      intelligenceResponse,
+      [
+        {
+          name: 'view',
+          in: 'path',
+          required: true,
+          schema: { type: 'string', enum: intelligenceView.options },
+        },
+        country,
+        {
+          name: 'year',
+          in: 'query',
+          schema: { type: 'integer', minimum: 2018, maximum: 2024 },
+          description: 'Optional workforce scatter survey year.',
+        },
+      ],
     ),
     '/api/workforce': read('workforce', 'Annual regional survey summaries', workforceSchema, [
       country,

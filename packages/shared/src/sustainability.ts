@@ -59,3 +59,38 @@ export const privateExtractSchema = z.strictObject({
     }),
   ),
 });
+
+export const diversionInput = wasteInputSchema
+  .omit({ costPerUnit: true })
+  .extend({
+    currentCost: z.number().nonnegative(),
+    alternativeCost: z.number().nonnegative(),
+    implementationCost: z.number().nonnegative().optional(),
+    emissionFactor: z.number().optional(),
+    emissionSource: z.string().trim().min(1).optional(),
+    eligibilityConfirmed: z.literal(true),
+  })
+  .refine(
+    (input) => (input.emissionFactor === undefined) === (input.emissionSource === undefined),
+    'Supply a documented emission factor and source together.',
+  );
+
+export function projectDiversion(raw: z.input<typeof diversionInput>) {
+  const input = diversionInput.parse(raw);
+  const projection = projectWaste({
+    quantity: input.quantity,
+    unit: input.unit,
+    period: input.period,
+    reductionPct: input.reductionPct,
+    currency: input.currency,
+  });
+  const divertedKg = projection[input.period].avoidedKg;
+  const divertedUnits = divertedKg / (input.unit === 'tonnes' ? 1000 : 1);
+  const gross = divertedUnits * (input.currentCost - input.alternativeCost);
+  const net = input.implementationCost === undefined ? null : gross - input.implementationCost;
+  const emissions =
+    input.emissionFactor === undefined ? null : (divertedKg / 1000) * input.emissionFactor;
+  if (![gross, net ?? 0, emissions ?? 0].every(Number.isFinite))
+    throw new RangeError('Projection exceeds numeric range.');
+  return { category: 'hypothetical' as const, divertedKg, gross, net, emissions };
+}

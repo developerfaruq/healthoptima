@@ -1,5 +1,6 @@
+import { Inventory } from './features/Inventory';
 import { WasteSimulator } from './features/WasteSimulator';
-import { Workforce } from './features/Workforce';
+import { IntelligencePage } from './features/Intelligence';
 import { Executive } from './features/Executive';
 import { useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -9,14 +10,17 @@ import {
   Activity,
   ArrowRight,
   BookOpen,
-  ClipboardList,
+  Landmark,
+  HeartPulse,
+  UsersRound,
+  Leaf,
+  Package,
   Layers,
   LayoutDashboard,
   PanelTop,
   Waves,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { workflows } from './workflows';
 
 const sourceNotes = {
   official_synthetic:
@@ -74,16 +78,33 @@ function Evidence() {
 }
 export function App() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash.slice(1));
-  const selected = workflows.find((w) => w.id === hash);
-  const page =
-    selected?.id === 'capacity'
-      ? 'overview'
-      : (selected?.id ?? (hash === 'evidence' ? hash : 'overview'));
+  const intelligence = [
+    { id: 'recovery', view: 'recovery', title: 'Capacity & recovery', icon: Activity },
+    { id: 'benchmark', view: 'benchmark', title: 'Country benchmarking', icon: Landmark },
+    { id: 'expenditure', view: 'expenditure', title: 'Expenditure intelligence', icon: Landmark },
+    { id: 'workforce', view: 'workforce', title: 'Workforce intelligence', icon: UsersRound },
+    { id: 'disease', view: 'disease', title: 'Disease trends', icon: HeartPulse },
+  ] as const;
   const navigation = [
-    { id: 'overview', title: 'Executive overview', icon: LayoutDashboard },
-    ...workflows.filter((w) => w.id !== 'capacity'),
-    { id: 'evidence', title: 'Evidence guide', icon: BookOpen },
-  ];
+    [
+      'Healthcare intelligence',
+      [{ id: 'overview', title: 'Executive overview', icon: LayoutDashboard }, ...intelligence],
+    ],
+    [
+      'Resource optimization',
+      [
+        { id: 'sustainability', title: 'Sustainability intelligence', icon: Leaf },
+        { id: 'resources', title: 'Intervention simulator', icon: Activity },
+        { id: 'inventory', title: 'Inventory review', icon: Package },
+      ],
+    ],
+    ['Reporting', [{ id: 'evidence', title: 'Evidence & methodology', icon: BookOpen }]],
+  ] as const;
+  const requested = hash === 'capacity' ? 'recovery' : hash;
+  const page = navigation.some(([, items]) => items.some((n) => n.id === requested))
+    ? requested
+    : 'overview';
+  const selected = intelligence.find((item) => item.id === page);
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
@@ -105,13 +126,21 @@ export function App() {
               </span>
               HealthOptima
             </a>
-            <div className="nav-label">Workspace</div>
             <nav aria-label="Workspace">
-              {navigation.map((n) => (
-                <a key={n.id} href={'#' + n.id} aria-current={page === n.id ? 'page' : undefined}>
-                  <n.icon size={17} />
-                  {n.title}
-                </a>
+              {navigation.map(([label, items]) => (
+                <div className="nav-group" key={label}>
+                  <div className="nav-label">{label}</div>
+                  {items.map((n) => (
+                    <a
+                      key={n.id}
+                      href={'#' + n.id}
+                      aria-current={page === n.id ? 'page' : undefined}
+                    >
+                      <n.icon size={17} />
+                      {n.title}
+                    </a>
+                  ))}
+                </div>
               ))}
             </nav>
             <div className="team">
@@ -137,36 +166,23 @@ export function App() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.16 }}
               >
-                {selected?.id === 'resources' ? (
+                {selected ? (
+                  <IntelligencePage view={selected.view} title={selected.title} />
+                ) : page === 'resources' ? (
                   <WasteSimulator />
-                ) : selected?.id === 'workforce' ? (
-                  <Workforce />
-                ) : selected && selected.id !== 'capacity' ? (
+                ) : page === 'inventory' ? (
+                  <Inventory />
+                ) : page === 'sustainability' ? (
                   <>
-                    <a href="#overview" className="back">
-                      Workspace overview
-                    </a>
-                    <h1>{selected.title}</h1>
-                    <p className="intro">{selected.question}</p>
-                    <Card className="detail">
-                      <span className="caption">{selected.owner}</span>
-                      <h2>Decision workflow</h2>
-                      <ol>
-                        {selected.steps.map((step) => (
-                          <li key={step}>{step}</li>
-                        ))}
-                      </ol>
-                      <h3>Evidence needed</h3>
-                      <p>{selected.evidence}</p>
-                      <h3>Interpretation</h3>
-                      <p>{selected.limitation}</p>
-                    </Card>
-                    <Card className="empty">
-                      <ClipboardList size={23} />
-                      <div>
-                        <h3>Planned analysis</h3>
-                        <p>This decision pathway is documented for a later release.</p>
-                      </div>
+                    <h1>Sustainability intelligence</h1>
+                    <Card className="panel">
+                      <h2>External evidence unavailable</h2>
+                      <p>
+                        Competition-use and redistribution clearance is pending for NHS ERIC waste,
+                        reuse, energy and water evidence and WHO/UNICEF JMP facility waste
+                        management and WASH estimates.
+                      </p>
+                      <a href="#resources">Open the intervention simulator</a>
                     </Card>
                   </>
                 ) : page === 'evidence' ? (

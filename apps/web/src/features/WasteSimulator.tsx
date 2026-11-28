@@ -1,3 +1,4 @@
+import { Diversion } from './Diversion';
 import { useState } from 'react';
 import { Leaf } from 'lucide-react';
 import { projectWaste, wasteInputSchema, type WasteInput } from '@healthoptima/shared';
@@ -20,6 +21,25 @@ type Form = {
 };
 const format = (v: number) => v.toLocaleString('en', { maximumFractionDigits: 4 });
 export function WasteSimulator() {
+  const [mode, setMode] = useState('prevention');
+  return (
+    <>
+      <h1>Intervention simulator</h1>
+      <div className="controls">
+        <label>
+          Scenario
+          <select value={mode} onChange={(e) => setMode(e.target.value)}>
+            <option value="prevention">Waste prevention</option>
+            <option value="diversion">Eligible treatment diversion</option>
+            <option value="cost">Disposal cost comparison</option>
+          </select>
+        </label>
+      </div>
+      {mode === 'prevention' ? <Prevention /> : <Diversion key={mode} costOnly={mode === 'cost'} />}
+    </>
+  );
+}
+function Prevention() {
   const [form, setForm] = useState<Form>(initial);
   const [example, setExample] = useState(true);
   function update(values: Partial<Form>) {
@@ -53,7 +73,7 @@ export function WasteSimulator() {
         <Leaf size={16} />
         Resource stewardship
       </div>
-      <h1>Waste reduction simulator</h1>
+      <h2>Waste prevention</h2>
       <p className="intro">
         Estimate how a reduction in avoidable waste could change disposal quantities and costs.
       </p>
@@ -204,6 +224,14 @@ export function WasteSimulator() {
       )}
       <Card className="panel">
         <h2>Method and limitations</h2>
+        {projection && projection[form.period].avoidedKg > 0 && (
+          <p>
+            <strong>Proposed prevention review.</strong> The sustainability officer should measure
+            the selected avoidable stream, check local handling rules and monitor kg generated per{' '}
+            {form.period === 'monthly' ? 'month' : 'year'}. The positive modeled reduction flags an
+            opportunity to check against the actual baseline.
+          </p>
+        )}
         <p>
           1 tonne = 1,000 kg. Monthly baseline = annual baseline ÷ 12. Avoided waste = baseline ×
           target ÷ 100. Remaining waste = baseline − avoided waste. Annual projection = monthly
