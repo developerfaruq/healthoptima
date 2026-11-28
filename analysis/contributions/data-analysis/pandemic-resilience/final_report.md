@@ -4,7 +4,7 @@
 
 This analysis uses the supplied **official synthetic HealthOptima challenge dataset** from **2018 Q1 to 2024 Q4**: 5,936 health-performance records, 1,484 workforce records, 212 health systems, and 32 countries. All findings are descriptive. **This contribution generated no additional simulated records.**
 
-The data show a clear pandemic shock followed by incomplete service recovery. During the acute pandemic, population-weighted ICU occupancy increased by **9.65 percentage points**, ED four-hour performance fell by **4.43 percentage points**, and elective waits increased by **5.31 weeks** relative to the pre-pandemic baseline. By the post-pandemic period, ED performance remained **12.98 percentage points below** the pre-pandemic level and elective waits remained **3.16 weeks higher**.
+The data show a clear pandemic shock followed by incomplete service recovery. During the acute pandemic, population-weighted ICU occupancy increased by **9.65 percentage points**, ED four-hour performance fell by **4.43 percentage points**, and elective waits increased by **5.30 weeks** relative to the pre-pandemic baseline. By the post-pandemic period, ED performance remained **12.98 percentage points below** the pre-pandemic level and elective waits remained **3.16 weeks higher**.
 
 ## Data and method
 
@@ -24,7 +24,7 @@ The analysis joins the fact tables to their country, system and date dimensions.
 |---|---:|---:|---:|
 | ICU occupancy | 69.40% | 79.05% | +9.65 percentage points |
 | ED four-hour performance | 77.67% | 73.24% | -4.43 percentage points |
-| Elective waiting time | 10.08 weeks | 15.39 weeks | +5.31 weeks |
+| Elective waiting time | 10.08 weeks | 15.39 weeks | +5.30 weeks |
 | Excess mortality | -0.73 per 100k | 28.34 per 100k | +29.06 per 100k |
 
 **Finding:** The acute phase placed simultaneous pressure on critical-care capacity, emergency flow, planned care and mortality outcomes.
@@ -99,7 +99,7 @@ Use a five-slide story:
 
 1. **Problem:** Healthcare systems faced pandemic pressure and may still have recovery gaps.
 2. **Data:** 5,936 performance records, 1,484 workforce records, 212 systems and 32 countries, covering 2018–2024. Explain population weighting in one sentence.
-3. **Shock:** Show the Task A chart and call out ICU +9.65 points and waiting time +5.31 weeks during the acute phase.
+3. **Shock:** Show the Task A chart and call out ICU +9.65 points and waiting time +5.30 weeks during the acute phase.
 4. **Incomplete recovery:** Show the Task E chart and call out ED performance still 12.98 points below baseline.
 5. **Action:** Show the Task D benchmark and recommend targeted backlog work, workforce support and quarterly monitoring.
 
