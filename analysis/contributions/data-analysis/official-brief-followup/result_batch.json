@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "analysisVersion": "official-brief-followup-v1",
+  "producedAt": "2026-11-28T22:08:48.426824Z",
+  "analyst": "Sindhu",
+  "results": [
+    {
+      "id": "F-01",
+      "question": "Did respiratory illness return to baseline?",
+      "metric": "Pre-pandemic respiratory illness mean",
+      "value": 8.883238993710693,
+      "unit": "percent",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2020-03-31"
+      },
+      "geography": "All challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 1908,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Arithmetic mean",
+      "weighting": "none",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Recorded prevalence may reflect access and recording as well as illness."
+      ]
+    },
+    {
+      "id": "F-02",
+      "question": "When did respiratory illness first return to baseline?",
+      "metric": "Respiratory illness at first return quarter",
+      "value": 8.801084905660376,
+      "unit": "percent",
+      "period": {
+        "start": "2023-01-01",
+        "end": "2023-03-31"
+      },
+      "geography": "All challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 212,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "First later quarter at or below pre-pandemic mean after an above-baseline quarter",
+      "weighting": "none",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "The return rule is an explicit analytical choice; later reversals remain possible."
+      ]
+    },
+    {
+      "id": "F-15",
+      "question": "Did respiratory illness rise again after its first return?",
+      "metric": "Later above-baseline quarters",
+      "value": 2.0,
+      "unit": "quarters",
+      "period": {
+        "start": "2020-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "All challenge countries",
+      "filters": {},
+      "grain": "health-system quarter",
+      "observations": 28,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Count later aggregate quarters above the pre-pandemic mean after first return",
+      "weighting": "none",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "A later rise is not evidence of a causal reversal or of disease severity."
+      ]
+    },
+    {
+      "id": "F-03",
+      "question": "How did country ICU occupancy differ in the acute phase?",
+      "metric": "Mean country acute-minus-pre-pandemic ICU change",
+      "value": 10.151605902777778,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2021-09-30"
+      },
+      "geography": "32 challenge countries",
+      "filters": {},
+      "grain": "country-period",
+      "observations": 32,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Country acute-phase mean minus country pre-pandemic mean, then equal-country mean",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "ICU occupancy is a regional percentage; ICU-bed denominators are unavailable."
+      ]
+    },
+    {
+      "id": "F-04",
+      "question": "How did elective waits change between 2019 and 2021?",
+      "metric": "Equal-country mean waiting-time change",
+      "value": 8.27666015625,
+      "unit": "weeks",
+      "period": {
+        "start": "2019-01-01",
+        "end": "2021-12-31"
+      },
+      "geography": "32 challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 32,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "2021 country mean minus 2019 country mean",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Regional medians cannot be interpreted as patient-level mean waits."
+      ]
+    },
+    {
+      "id": "F-05",
+      "question": "How many countries had a similar elective-wait increase?",
+      "metric": "Countries within one week of overall increase",
+      "value": 5.0,
+      "unit": "countries",
+      "period": {
+        "start": "2019-01-01",
+        "end": "2021-12-31"
+      },
+      "geography": "32 challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 32,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Absolute country change within 1 week of equal-country overall change",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "The one-week similarity band is an analytical convention, not a clinical threshold."
+      ]
+    },
+    {
+      "id": "F-16",
+      "question": "How sensitive is the similar-wait count to the selected band?",
+      "metric": "Countries within half a week of overall increase",
+      "value": 3.0,
+      "unit": "countries",
+      "period": {
+        "start": "2019-01-01",
+        "end": "2021-12-31"
+      },
+      "geography": "32 challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 32,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Sensitivity scenario: absolute country change within 0.5 week of equal-country overall change",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "This is a descriptive sensitivity calculation, not a clinical threshold."
+      ]
+    },
+    {
+      "id": "F-17",
+      "question": "How sensitive is the similar-wait count to the selected band?",
+      "metric": "Countries within two weeks of overall increase",
+      "value": 10.0,
+      "unit": "countries",
+      "period": {
+        "start": "2019-01-01",
+        "end": "2021-12-31"
+      },
+      "geography": "32 challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 32,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Sensitivity scenario: absolute country change within 2 weeks of equal-country overall change",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "This is a descriptive sensitivity calculation, not a clinical threshold."
+      ]
+    },
+    {
+      "id": "F-06",
+      "question": "How did Sweden, Norway, Denmark, Finland and Germany recover after 2021?",
+      "metric": "Mean 2024 elective-wait gap versus 2019",
+      "value": 0.14625000000000005,
+      "unit": "weeks",
+      "period": {
+        "start": "2019-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "Sweden, Norway, Denmark, Finland and Germany",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 5,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "2024 country mean minus 2019 country mean; then equal-country mean",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Elective wait is a regional median; patient distribution and queue size are unavailable."
+      ]
+    },
+    {
+      "id": "F-07",
+      "question": "How do UK waits compare with EU members?",
+      "metric": "Mean UK-minus-EU waiting-time gap",
+      "value": -0.2534226190476187,
+      "unit": "weeks",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "United Kingdom versus ten EU challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 7,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "UK annual country mean minus equal-country EU annual mean",
+      "weighting": "each EU member equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Cross-country waits are descriptive and not case-mix adjusted."
+      ]
+    },
+    {
+      "id": "F-08",
+      "question": "How does UK healthcare expenditure compare with EU members?",
+      "metric": "Mean UK-minus-EU annualised spending gap",
+      "value": -755.8950892857146,
+      "unit": "USD per person",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "United Kingdom versus ten EU challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 7,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Annual country means of quarterly annualised USD per person; UK minus equal-country EU",
+      "weighting": "each EU member equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Current USD figures are not price-, exchange-rate-, case-mix- or volume-adjusted."
+      ]
+    },
+    {
+      "id": "F-09",
+      "question": "What is the vacancy and burnout association?",
+      "metric": "Pearson vacancy-burnout correlation",
+      "value": 0.5798040531402181,
+      "unit": "correlation coefficient",
+      "period": {
+        "start": "2018-10-01",
+        "end": "2024-12-31"
+      },
+      "geography": "All challenge health systems",
+      "filters": {},
+      "grain": "health-system annual survey",
+      "observations": 1484,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Pearson correlation of paired survey records",
+      "weighting": "none; every survey record contributes equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Repeated observations and unmeasured factors mean this is descriptive, not causal."
+      ]
+    },
+    {
+      "id": "F-10",
+      "question": "How do UK vacancies compare with EU members?",
+      "metric": "Mean UK-minus-EU vacancy gap",
+      "value": 5.127738095238095,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-10-01",
+        "end": "2024-12-31"
+      },
+      "geography": "United Kingdom versus ten EU challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 7,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "UK annual country mean minus equal-country EU annual mean",
+      "weighting": "each EU member equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Vacancy definitions are assumed comparable within the synthetic scenario."
+      ]
+    },
+    {
+      "id": "F-11",
+      "question": "How does UK burnout compare with other high-income countries after 2022?",
+      "metric": "Mean UK-minus-peer burnout gap",
+      "value": 4.426311728395071,
+      "unit": "index points",
+      "period": {
+        "start": "2022-10-01",
+        "end": "2024-12-31"
+      },
+      "geography": "United Kingdom versus 18 other high-income challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 3,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "UK annual country mean minus equal-country high-income peer annual mean",
+      "weighting": "each peer country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Burnout is a synthetic index, not a clinical diagnosis or prevalence estimate."
+      ]
+    },
+    {
+      "id": "F-12",
+      "question": "How did cardiovascular disease vary by WHO region?",
+      "metric": "2024 spread of WHO-region cardiovascular prevalence",
+      "value": 7.652485119047619,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "WHO regions in the challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 224,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Country-year means, then equal-country WHO-region means",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Crude cardiovascular prevalence depends on age composition and recording."
+      ]
+    },
+    {
+      "id": "F-13",
+      "question": "How did diabetes vary by WHO region?",
+      "metric": "2024 spread of WHO-region diabetes prevalence",
+      "value": 16.303392857142857,
+      "unit": "percentage points",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "WHO regions in the challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 224,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Country-year means, then equal-country WHO-region means",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "The field is a recorded synthetic measure; no external age-standardisation metadata are supplied."
+      ]
+    },
+    {
+      "id": "F-14",
+      "question": "How did cancer incidence compare in high- and low-income countries?",
+      "metric": "Mean 2018\u20132024 high-minus-low-income cancer incidence gap",
+      "value": 603.6279448621553,
+      "unit": "per 100,000 population",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2024-12-31"
+      },
+      "geography": "High- versus low-income challenge countries",
+      "filters": {},
+      "grain": "country-year",
+      "observations": 7,
+      "denominator": "Underlying patient and bed denominators are unavailable in the synthetic challenge dataset.",
+      "method": "Annual country means followed by equal-country income-group means",
+      "weighting": "each country equally",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "Official synthetic records are comparable within their documented grain."
+      ],
+      "limitations": [
+        "Recorded incidence can reflect detection, access and age differences; it is not a measure of underlying risk alone."
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "FR-01",
+      "problem": "The remaining official comparisons identify access, workforce and recovery differences but cannot establish causes.",
+      "evidenceIds": [
+        "F-04",
+        "F-07",
+        "F-09"
+      ],
+      "metric": "Documented comparison indicators",
+      "priority": "high",
+      "priorityRationale": "Waiting time, peer gaps and workforce association are decision-relevant signals.",
+      "rule": "Use country and period comparisons to prioritise a review, then verify local denominators and context before action.",
+      "proposedAction": "Create a quarterly review pack combining elective waits, ICU, respiratory recovery and workforce pressure.",
+      "expectedBenefit": "A reproducible starting point for operational review rather than unsupported causal conclusions.",
+      "source": {
+        "category": "official_synthetic",
+        "title": "Official HealthOptima synthetic challenge dataset",
+        "locator": "country.csv; date.csv; health_system.csv; fact_health_performance.csv; workforce.csv",
+        "version": "SHA-256 fingerprints documented in docs/DATA_AUDIT.md",
+        "attribution": "HealthOptima official synthetic challenge dataset."
+      },
+      "assumptions": [
+        "The official synthetic data remain the agreed demo evidence source."
+      ],
+      "limitations": [
+        "This recommendation is not a clinical standard or causal-effect estimate."
+      ]
+    }
+  ]
+}

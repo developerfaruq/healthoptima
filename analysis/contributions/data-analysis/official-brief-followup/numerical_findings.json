@@ -1,0 +1,28 @@
+{
+  "data_provenance": "official_synthetic",
+  "additional_simulated_records_generated": false,
+  "section_1": {
+    "baseline": 8.883238993710693,
+    "first_return_quarter": "2023 Q1",
+    "later_above_baseline_quarters": 2
+  },
+  "section_2": {
+    "overall_wait_change": 8.27666015625,
+    "similar_country_count": 5,
+    "similar_country_count_half_week": 3,
+    "similar_country_count_two_weeks": 10
+  },
+  "section_3": {
+    "five_country_2024_wait_gap": 0.14625000000000005,
+    "uk_eu_wait_gap": -0.2534226190476187,
+    "uk_eu_spend_gap": -755.8950892857146
+  },
+  "section_4": {
+    "vacancy_burnout_correlation": 0.5798040531402181,
+    "uk_eu_vacancy_gap": 5.127738095238095,
+    "uk_peer_burnout_gap": 4.426311728395071
+  },
+  "section_5": {
+    "cancer_high_low_gap": 603.6279448621553
+  }
+}
