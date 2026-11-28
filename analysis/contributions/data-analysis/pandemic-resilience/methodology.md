@@ -16,6 +16,8 @@ Performance is at health-system-quarter grain. Workforce is at health-system-sur
 - Task D: first calculates 2024 population-weighted country measures. It standardizes five components across countries: inverted ED four-hour performance, ICU occupancy, elective waits, vacancy rate and burnout. The benchmark is their equal-weight arithmetic mean. It is a descriptive benchmark, not a validated clinical risk score.
 - Task E: calculates population-weighted quarterly health-system means for the trajectory, and population-weighted phase means for the post-pandemic minus pre-pandemic recovery gaps.
 
+Observation counts describe records actually compared: 3,180 system-quarter records for Task A, 424 endpoint surveys for Task B (2018 and 2024), 224 country-years for Task C, 32 country benchmarks for Task D, and 3,604 system-quarter records for Task E (pre- and post-pandemic only). Task B and E period bounds span non-contiguous comparison periods. Population-weighted percentages are not patient-, bed-, or procedure-weighted rates.
+
 All calculations retain full floating-point precision. Values are rounded only when written to presentation CSVs, reports and charts.
 
 ## Checks
