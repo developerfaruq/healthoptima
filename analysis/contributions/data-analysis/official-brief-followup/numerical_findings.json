@@ -24,5 +24,16 @@
   },
   "section_5": {
     "cancer_high_low_gap": 603.6279448621553
+  },
+  "section_6": {
+    "worst_ed_quarter": "2022 Q3",
+    "worst_ed_pct": 64.64198113207547,
+    "peak_burnout_year": 2022,
+    "peak_burnout": 72.26037735849057,
+    "uk_wait_2024_vs_2019": 7.695833333333335,
+    "uk_burnout_change": -4.25,
+    "peer_burnout_change": -8.833333333333336,
+    "uk_spend_mean": 4781.1964285714275,
+    "eu_spend_mean": 5537.091517857142
   }
 }
