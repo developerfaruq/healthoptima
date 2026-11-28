@@ -18,3 +18,5 @@ point precision; the report and charts round only their displayed values.
 The official data contain quarterly performance records and annual Q4 workforce
 surveys. They are never joined at raw-record level: performance and workforce
 are separately aggregated to country-year before a peer comparison.
+
+The ED trough is the minimum of 28 unweighted quarterly system means; annual burnout peak is the maximum of seven unweighted annual Q4 survey means. UK waits are compared year by year with the UK's own 2019 mean. Burnout changes compare 2024 against 2022 for the UK and an equal-country average of the 18 high-income peers; the mean level gap for 2022–2024 is a separate statistic. The diabetes field is age-adjusted comparative prevalence among adults aged 20–79, unlike the crude cardiovascular and cancer measures. Comparison counts describe the unit actually compared, not all source records. The added tables regenerate locally; the existing five charts are unchanged pending a complete pipeline rerun.
