@@ -1,0 +1,85 @@
+# Dependencies, builds and local tooling
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+.cache/
+.eslintcache
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*~
+*.swp
+
+# Python and notebook work files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Local configuration and credentials. The root example contains public defaults.
+.env
+.env.*
+!/.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.ssh/
+secrets/
+credentials.json
+credentials-*.json
+service-account*.json
+.netrc
+.git-credentials
+.pypirc
+
+# SQLite files and transaction sidecars
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Data work areas stay local, including downloads and generated intermediates.
+/data/*
+!/data/raw/
+!/data/external/
+!/data/processed/
+/data/raw/*
+/data/external/*
+/data/processed/*
+!/data/raw/.gitkeep
+!/data/external/.gitkeep
+!/data/processed/.gitkeep
+
+# Catch common dataset copies, workbooks and source archives outside data/.
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.zip
+*.tar
+*.tgz
+*.gz
+*.7z
+
+# Organizer-supplied materials awaiting redistribution clearance.
+/docs/CHALLENGE_BRIEF.docx
+/docs/DATA_DICTIONARY.md

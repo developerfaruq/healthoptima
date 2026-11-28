@@ -1,0 +1,9 @@
+.venv
+.pnpm-store
+node_modules
+dist
+coverage
+data
+pnpm-lock.yaml
+docs/DATA_DICTIONARY.md
+docs/DATA_AUDIT.md
