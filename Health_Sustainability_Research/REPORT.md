@@ -11,8 +11,8 @@
 Healthcare operations represent a critical yet resource-intensive sector globally, accounting for approximately **4.4% to 5.2% of global greenhouse gas emissions** and generating millions of tonnes of hazardous clinical waste, expired pharmaceuticals, and single-use packaging annually. This report delivers a defensible, reproducible analytical investigation bridging **empirical real-world sustainability data** (NHS Estates Return Information Collection 2023/24 and WHO/UNICEF Joint Monitoring Programme 2026) with the **32 reference countries and 212 health systems** of the official challenge dataset (2018–2024).
 
 Our investigation is structured into four core pillars:
-1. **Secondary Research Synthesis**: Verified global literature from WHO, UNEP, World Bank, and national health authorities on clinical waste generation, supply chain shortages, pharmaceutical expiration, and sustainable procurement.
-2. **NHS Estates Waste & Resource Economics (Task A)**: Deep-dive analysis across 2,871 facility returns (209 NHS Trusts), demonstrating an empirical **61.1% disposal cost premium** for high-temperature clinical incineration (£885.04/tonne) over alternative treatments (£549.53/tonne). Re-routing 25% of missegregated bedside waste to alternative decontamination yields **~£3.2M (£3,263,471) in verified annual recurring savings** across the NHS estate. Meanwhile, only **44.5% of NHS Trusts** operate active waste reuse schemes (1,715 $tCO_2e$ reported avoided).
+1. **Secondary Research Synthesis**: Peer-reviewed and official agency literature from WHO, UNEP, World Bank, and national health authorities on clinical waste generation, supply chain shortages, pharmaceutical expiration, and sustainable procurement.
+2. **NHS Estates Waste & Resource Economics (Task A)**: Deep-dive analysis across 2,871 facility returns (209 NHS Trusts), demonstrating an empirical **61.1% disposal cost premium** for high-temperature clinical incineration (£885.04/tonne) over alternative treatments (£549.53/tonne). Re-routing 25% of missegregated bedside waste to alternative decontamination yields **~£3.2M (£3,263,471) in projected annual recurring tariff savings (hypothetical 25% bedside diversion scenario)** across the NHS estate. Meanwhile, only **44.5% of NHS Trusts** operate active waste reuse schemes (1,715 $tCO_2e$ reported avoided).
 3. **Global Healthcare Facility Environmental Baseline (Task B)**: WHO/UNICEF JMP evaluation across the 32 challenge reference countries, reporting available country counts, observation years, and indicator missingness (62.5% of challenge countries lack published national waste estimates). Across reporting low-income countries ($n=3$), basic waste management coverage averages only **34.1%**.
 4. **Impact Assessment & Scenario Modeling (Task C)**: Quantifiable indicators and dashboard architecture for software integration. Using an explicit user-supplied general inpatient occupancy assumption (85.0%, independent of critical care ICU census), consistent eligible quantities, and statutory non-diversion boundaries, the model projects a quarterly eligible diversion of **143,351 tonnes of clinical waste**, generating **£48.1M ($61.6M USD) in direct disposal tariff savings** and **117,548 tonnes of $CO_2e$ abatement** across the modeled health systems.
 
@@ -22,7 +22,7 @@ All analytical code is fully reproducible in [`analyses/analysis.ipynb`](analyse
 
 ## Part 1: Healthcare Sustainability Secondary Research Matrix
 
-To substantiate our findings and contextualize the empirical datasets, we synthesized verified research from premier international health and environmental organizations across the designated thematic areas.
+To substantiate our findings and contextualize the empirical datasets, we synthesized published research and official guidelines from premier international health and environmental organizations across the designated thematic areas.
 
 | # | Thematic Area | Organization | Publication / Dataset Title | Direct Source Link | Year | Geographical Coverage | Relevant Indicators | Key Statistics & Findings | How Information Supports Project |
 |---|---|---|---|---|---|---|---|---|---|
@@ -198,17 +198,17 @@ To substantiate our findings and contextualize the empirical datasets, we synthe
 
 * **Task:** Task C - Impact Assessment & Scenario Modeling (Section C)
 * **Finding title:** Digital Resource Optimization Models Divert Over 143,000 Tonnes of Waste and Save £48.1M Quarterly Across Modeled Systems
-* **Objective:** Quantify the measurable impact improvements that our healthcare sustainability application can deliver by linking health system patient loads with verified waste and procurement benchmarks.
-* **Dataset/source used:** Integrated Scenario Model ([`outputs/hackathon_capacity_waste_scenario.csv`](outputs/hackathon_capacity_waste_scenario.csv)) combining challenge bed capacity with empirical waste benchmarks (3.2 kg total waste/occupied bed-day, 20% clinical share) and paired disposal tariff differentials (£335.51/tonne).
+* **Objective:** Quantify the measurable impact improvements that our healthcare sustainability application can deliver by linking health system patient loads with published empirical waste and procurement benchmarks.
+* **Dataset/source used:** Integrated Scenario Model ([`outputs/hackathon_capacity_waste_scenario.csv`](outputs/hackathon_capacity_waste_scenario.csv)) combining challenge bed capacity with empirical waste benchmarks (3.2 kg total waste/occupied bed-day [WHO 2022], 20% clinical share [NHS HTM 07-01]) and paired disposal tariff differentials (£335.51/tonne [NHS ERIC 2023/24]).
 * **Calculation method:**
-  1. Replaced ICU occupancy proxy with an explicit user-supplied general bed occupancy assumption: $\text{General Occupancy Rate} = 85.0\%$.
+  1. Replaced ICU occupancy proxy with an explicit user-supplied general bed occupancy assumption: $\text{General Occupancy Rate} = 85.0\%$ (illustrative operational planning parameter).
   2. For each of the 212 health systems and 28 quarters, computed occupied bed-days: $\text{Population} \times \frac{\text{Beds}}{1000} \times 91.25 \times 0.85$.
-  3. Calculated total waste generation ($3.2\text{ kg/bed-day}$) and clinical waste ($20\%\text{ share}$).
+  3. Calculated total waste generation ($3.2\text{ kg/bed-day}$ baseline from WHO 2022) and clinical waste ($20\%\text{ share}$ based on NHS HTM 07-01 / WHO 15–25% clinical range).
   4. Applied consistent eligible quantities across mass, cost, and carbon:
-     - 20% diversion of missegregated clinical waste from incineration to alternative treatment.
-     - Direct disposal tariff savings: $\text{Diverted Tonnes} \times (\pounds 885.04/t - \pounds 549.53/t) = \text{Diverted Tonnes} \times \pounds 335.51/t$.
+     - 20% diversion of missegregated clinical waste from incineration to alternative treatment (illustrative policy target).
+     - Direct disposal tariff savings: $\text{Diverted Tonnes} \times (\pounds 885.04/t - \pounds 549.53/t) = \text{Diverted Tonnes} \times \pounds 335.51/t$ (empirical paired ERIC 2023/24).
      - Preserved source currency in GBP (£) and converted to USD at 1.28 USD/GBP.
-     - Avoided carbon footprint: $\text{Diverted Tonnes} \times 0.82\text{ }tCO_2e/t$.
+     - Avoided carbon footprint: $\text{Diverted Tonnes} \times 0.82\text{ }tCO_2e/t$ (NHS England Greener NHS / HCWH 2021).
 * **Numerical results:**
   * Quarterly Modeled Total Waste Generation: **3,583,778 Tonnes** across 212 health systems.
   * Quarterly Modeled Clinical Waste: **716,756 Tonnes** (20% share).
@@ -283,12 +283,13 @@ In strict compliance with competition rules, data boundaries are maintained acro
 +-----------------------------------------------------------------------------------------------+
 |                                    DATA ARCHITECTURE BOUNDARIES                               |
 +-----------------------------------------------------------------------------------------------+
-|  1. EMPIRICAL REAL-WORLD DATASETS (Factual Historical Evidence)                                |
+|  1. EMPIRICAL REAL-WORLD DATASETS (Observed Real-World Evidence)                               |
 |     • NHS ERIC 2023/24: 209 Trusts, 2,871 sites, actual reported waste tonnes & disposal £.   |
-|     • WHO/UNICEF JMP 2026: Official national WASH & waste facility coverage for 32 countries. |
+|     • WHO/UNICEF JMP 2026: Published facility surveys filtered for 32 challenge countries     |
+|       (12 reporting countries, 20 unrecorded).                                                |
 |                                                                                               |
 |  2. SECONDARY PEER-REVIEWED RESEARCH (Global Academic & Agency Baselines)                     |
-|     • WHO, World Bank, UNEP, Lancet Planetary Health verified benchmarks.                    |
+|     • WHO, World Bank, UNEP, Lancet Planetary Health published benchmarks.                    |
 |                                                                                               |
 |  3. SYNTHETIC COMPETITION DATASET (Hackathon Core Model)                                      |
 |     • country.csv, date.csv, health_system.csv, fact_health_performance.csv, workforce.csv.   |
@@ -316,7 +317,7 @@ All deliverables are organized within the workspace repository:
 | **Cleaned CSV Dataset** | [`outputs/hackathon_capacity_waste_scenario.csv`](outputs/hackathon_capacity_waste_scenario.csv) | 5,936 quarterly health system scenario records with consistent mass, cost, and carbon projections. |
 | **Relational Database** | [`outputs/hackathon_sustainability.db`](outputs/hackathon_sustainability.db) | SQLite database containing the 5 official challenge tables for star schema queries. |
 | **Supporting Chart 1** | [`figures/fig1_eric_waste_streams_and_costs.png`](figures/fig1_eric_waste_streams_and_costs.png) | NHS Waste Volumes & High-Temp Incineration vs Alt Treatment Cost per Tonne Disparity. |
-| **Supporting Chart 2** | [`figures/fig2_eric_reuse_adoption_and_savings.png`](figures/fig2_eric_reuse_adoption_and_savings.png) | Waste Reuse Scheme Adoption by Trust Type & Verified Financial/Carbon Savings Dividend. |
+| **Supporting Chart 2** | [`figures/fig2_eric_reuse_adoption_and_savings.png`](figures/fig2_eric_reuse_adoption_and_savings.png) | Waste Reuse Scheme Adoption by Trust Type & Reported Financial/Carbon Savings Dividends. |
 | **Supporting Chart 3** | [`figures/fig3_jmp_waste_management_coverage_32countries.png`](figures/fig3_jmp_waste_management_coverage_32countries.png) | Healthcare Waste Service Ladder across 12 Reporting Challenge Countries (20 Missing Disclosed). |
 | **Supporting Chart 4** | [`figures/fig4_jmp_regional_wash_comparison.png`](figures/fig4_jmp_regional_wash_comparison.png) | Basic WASH & Waste Coverage Disparities by Income Group & WHO Region (Unweighted Means). |
 | **Supporting Chart 5** | [`figures/fig5_hackathon_capacity_spend_trends.png`](figures/fig5_hackathon_capacity_spend_trends.png) | Quarterly Capacity Strain, ICU Occupancy, ALOS, Health Spend, and Staff Burnout (2018–2024). |

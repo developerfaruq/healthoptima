@@ -65,9 +65,18 @@ RAW_CANDIDATES = [
 
 EXTERNAL_CANDIDATES = [
     os.path.join(REPO_ROOT, 'data', 'external'),
+    os.path.join(REPO_ROOT, 'data', 'external', 'nhs-eric'),
+    os.path.join(REPO_ROOT, 'data', 'external', 'who-unicef-jmp'),
     os.path.join(SCRIPT_DIR, 'data'),
+    os.path.join(SCRIPT_DIR, 'data', 'nhs-eric'),
+    os.path.join(SCRIPT_DIR, 'data', 'who-unicef-jmp'),
     os.path.join(REPO_ROOT, 'Health_Sustainability_Research', 'data'),
-    'data'
+    os.path.join(REPO_ROOT, 'Health_Sustainability_Research', 'data', 'nhs-eric'),
+    os.path.join(REPO_ROOT, 'Health_Sustainability_Research', 'data', 'who-unicef-jmp'),
+    'data',
+    os.path.join('data', 'external'),
+    os.path.join('data', 'external', 'nhs-eric'),
+    os.path.join('data', 'external', 'who-unicef-jmp'),
 ]
 
 # Ensure output directories exist in both local folder and repository processed folder
@@ -614,7 +623,7 @@ summary_text = (
 ax2.text(0.05, 0.5, summary_text, fontsize=10.5, family='monospace', va='center',
          bbox=dict(boxstyle='round,pad=1.2', facecolor='#f7f9fa', edgecolor='#bce8f1', linewidth=1.5))
 
-plt.suptitle('NHS Waste Reuse Scheme Adoption and Verified Disposal Dividends', fontsize=15, fontweight='bold', y=1.03)
+plt.suptitle('NHS Waste Reuse Scheme Adoption and Reported Disposal Dividends', fontsize=15, fontweight='bold', y=1.03)
 plt.tight_layout()
 fig2_path = os.path.join(FIGURES_DIR, 'fig2_eric_reuse_adoption_and_savings.png')
 plt.savefig(fig2_path, dpi=300, bbox_inches='tight')

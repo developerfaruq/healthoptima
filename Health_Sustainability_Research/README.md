@@ -12,7 +12,7 @@
 
 Healthcare operations represent one of the most critical yet resource-intensive sectors globally, generating **4.4% to 5.2% of global greenhouse gas emissions** and substantial volumes of hazardous clinical waste, expired pharmaceuticals, and single-use packaging. 
 
-This repository provides an end-to-end analytical pipeline and empirical research framework that bridges **factual real-world sustainability benchmarks** with the **32 reference countries and 212 health system regions** of the official hackathon challenge dataset (2018–2024).
+This repository provides an end-to-end analytical pipeline and empirical research framework that bridges **empirical real-world sustainability benchmarks** with the **32 reference countries and 212 health system regions** of the official hackathon challenge dataset (2018–2024).
 
 ### Key Objectives:
 * **Analyze NHS Estates Sustainability (ERIC 2023/24)**: Evaluate clinical waste streams, landfill vs recycling volumes, disposal economics (£/tonne using paired valid records), and circular waste reuse adoption across 209 NHS Trusts (2,871 facility returns).
@@ -92,7 +92,7 @@ All findings are documented in full detail following the standard 14-point templ
 
 | # | Finding Title | Data Source Used | Key Empirical Result | Strategic Implication | Supporting Chart |
 |---|---|---|---|---|---|
-| **1** | **Incineration Cost Premium** | NHS ERIC 2023/24 | High-temp incineration (£885.04/t) carries a **61.1% cost premium** over alternative treatment (£549.53/t) based on paired site returns. | Re-routing 25% of missegregated bedside clinical waste saves **~£3.2M (£3,263,471)** annually across reporting NHS trusts. | [Fig 1](figures/fig1_eric_waste_streams_and_costs.png) |
+| **1** | **Incineration Cost Premium** | NHS ERIC 2023/24 | High-temp incineration (£885.04/t) carries a **61.1% cost premium** over alternative treatment (£549.53/t) based on paired site returns. | Modeled 25% diversion of missegregated bedside clinical waste yields **~£3.2M (£3,263,471)** in projected annual tariff savings across reporting NHS trusts. | [Fig 1](figures/fig1_eric_waste_streams_and_costs.png) |
 | **2** | **Circular Reuse Adoption Ceiling** | NHS ERIC 2023/24 | Only **44.5% of NHS Trusts** (93 of 209) operate active waste reuse schemes (1,715 $tCO_2e$ reported avoided). | Expanding reuse adoption toward an 85% target provides an illustrative potential of ~2,150 $tCO_2e$ and ~£2.4M in procurement avoidance. | [Fig 2](figures/fig2_eric_reuse_adoption_and_savings.png) |
 | **3** | **Global Waste Infrastructure Deficit** | WHO/UNICEF JMP 2026 | Over **65% of healthcare facilities** in reporting low-income countries lack basic waste services (unweighted mean 34.1%). | Critical need for low-cost, offline-first digital waste segregation protocols in resource-limited clinics. | [Fig 3](figures/fig3_jmp_waste_management_coverage_32countries.png) |
 | **4** | **Multi-Dimensional WASH Disparities** | WHO/UNICEF JMP 2026 | In reporting African reference countries ($n=4$), basic water coverage is **58.4%** and basic waste is **39.2%**. | Environmental health gaps co-occur across resource-limited settings; multi-metric utility tracking is required. | [Fig 4](figures/fig4_jmp_regional_wash_comparison.png) |
@@ -128,7 +128,7 @@ flowchart LR
 ## 6. Data Integrity & Architectural Boundaries
 
 In strict compliance with competition integrity rules:
-* **Real-World Empirical Datasets** (`NHS ERIC` and `WHO/UNICEF JMP`) report factual historical observations from published health authority audits.
+* **Real-World Empirical Datasets** (`NHS ERIC` and `WHO/UNICEF JMP`) report historical provider returns and survey estimates from published health authorities.
 * **Secondary Research Benchmarks** come from peer-reviewed literature and official reports by WHO, World Bank, UNEP, and NHS Net Zero.
 * **Challenge Performance Data** is a synthetic macro simulation (2018–2024) centred on published country averages.
 * **Impact Assessment Estimates** are explicitly labeled as hypothetical scenario models combining empirical per-bed coefficients with user-supplied general occupancy assumptions (85.0%). No synthetic measurements have been invented.
