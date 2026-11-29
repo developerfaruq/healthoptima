@@ -72,3 +72,11 @@ Its paired stream cost, trust adoption, and unweighted JMP charts supersede
 the corresponding original PR charts for internal review. The original
 global scenario chart remains archived and withdrawn. Keep the HTML output
 with the private batch, outside the competition submission and runtime.
+
+## Competition release update
+
+The administrator has since approved properly referenced supplementary
+research. Three reviewed ERIC aggregates and selected global estimates from
+the licensed JMP report are approved for the competition application. The
+private batch, workbook extracts, internal charts and projections remain
+outside the release. See the [publication review](../../../docs/submission/SUSTAINABILITY_SOURCES.md).

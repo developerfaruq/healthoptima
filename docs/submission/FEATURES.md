@@ -8,7 +8,7 @@
 | Expenditure intelligence    | Select a year to align spending with waits, ED and ICU. Review full-period differences.                                                                                                |
 | Workforce intelligence      | Filter the regional scatter by country and year. Inspect paired evidence, staffing density, burnout and vacancy peer comparisons.                                                      |
 | Disease trends              | Filter annual cardiovascular, diabetes and reported cancer comparisons by region or income group.                                                                                      |
-| Sustainability intelligence | See the external evidence clearance status and continue to the scenario workspace.                                                                                                     |
+| Sustainability intelligence | Review attributed NHS estates results and WHO/UNICEF facility estimates in official mode, or open the independent scenario tools.                                                      |
 | Intervention simulator      | Compare waste prevention, eligible treatment diversion and disposal rates with hypothetical or entered inputs.                                                                         |
 | Inventory review            | Load the labelled demonstration or enter supply batches. Review expiry, first-expiry-first-out order, potential exposure and reorder timing.                                           |
 | Evidence & methodology      | Review data categories, confidence boundaries and key measurement rules.                                                                                                               |

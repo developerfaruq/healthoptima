@@ -16,3 +16,17 @@
 **/*.sqlite*
 **/*.db
 **/*result_batch.json
+!analysis/
+analysis/*
+!analysis/scripts/
+analysis/scripts/*
+!analysis/scripts/demo.py
+!analysis/scripts/snapshot.py
+!analysis/scripts/intelligence.py
+!data/
+data/*
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/healthoptima-competition.sqlite
+!data/processed/healthoptima-competition.sqlite.sha256

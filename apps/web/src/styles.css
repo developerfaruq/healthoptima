@@ -726,6 +726,16 @@ th {
     margin: 0;
     padding: 6mm;
   }
+  .exhibit[open][data-demo] {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .exhibit[open][data-demo] p {
+    margin-block: 0.45rem;
+  }
+  .exhibit[open][data-demo] h3 {
+    margin-top: 0.75rem;
+  }
   .exhibit[open]::backdrop {
     background: white;
   }
@@ -809,6 +819,21 @@ th {
     display: none;
   }
   header .workspace-title {
+    display: none;
+  }
+}
+
+.demo-notice {
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  color: #543700;
+  background: #fff1cc;
+  border-bottom: 1px solid #e8cf89;
+}
+.demo-notice strong {
+  margin-right: 0.5rem;
+}
+@media print {
+  .demo-notice {
     display: none;
   }
 }

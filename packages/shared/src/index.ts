@@ -4,19 +4,12 @@ const label = z.string().trim().min(1);
 const notes = z.array(label).min(1);
 export const categorySchema = z.enum([
   'official_synthetic',
+  'demo_synthetic',
   'observed_external',
   'published_estimate',
   'user_operational',
   'hypothetical',
 ]);
-export const categoryLabels = {
-  official_synthetic: 'Synthetic official challenge data',
-  published_estimate: 'Published external estimate',
-  observed_external: 'Observed real-world external data',
-  user_operational: 'User-supplied operational data',
-  hypothetical: 'Hypothetical scenario estimate',
-} satisfies Record<z.infer<typeof categorySchema>, string>;
-
 export const sourceSchema = z.strictObject({
   category: categorySchema,
   title: label,
@@ -123,3 +116,4 @@ export * from './capacity.js';
 export * from './sustainability.js';
 export * from './intelligence.js';
 export * from './inventory.js';
+export * from './provenance.js';

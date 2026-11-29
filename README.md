@@ -37,11 +37,19 @@ Use Python 3 for the handoff tests. The full official acceptance tests run when 
 
 ## Production initialization
 
-Prepare the official snapshot offline and supply it to the non-root runtime as a read-only file. The [deployment runbook](docs/submission/DEPLOYMENT.md) gives the required RumptyCloud settings, private artifact provisioning and rollback steps. The [technical handoff](docs/submission/APPLICATION_OVERVIEW.md) links to the methodology, demo, screenshots and representative board exhibit.
+The default Docker image is a self-contained public demonstration. It
+generates a fabricated SQLite snapshot during the build and serves it without
+a persistent volume. Set `DATA_MODE=demo`; Docker already defaults to it.
+For a local demo without Docker, run
+`.venv/bin/python analysis/scripts/demo.py --db data/processed/healthoptima-demo.sqlite`
+once and start `DATA_MODE=demo pnpm dev`.
+
+For approved official data, set `DATA_MODE=official` in the production runtime.
+The approved competition snapshot and SHA-256 file can be bundled into the Docker image at build time. Generate them with `.venv/bin/python analysis/scripts/prepare_competition.py`. Docker verifies the checksum, and the non-root runtime opens the snapshot read-only in official mode. The [deployment runbook](docs/submission/DEPLOYMENT.md) gives the required RumptyCloud settings, private artifact provisioning and rollback steps. The [technical handoff](docs/submission/APPLICATION_OVERVIEW.md) links to the methodology, demo, screenshots and representative board exhibit.
 
 ## Supplementary evidence and analyst handoff
 
-Place the ERIC release under `data/external/nhs-eric/` and JMP workbooks under `data/external/who-unicef-jmp/`. `pnpm data:external` inspects those directories recursively and writes `data/processed/external-private.json` locally. Each source has its own extraction status. Clearance is pending for both collections. Private values have no public API route.
+Place the ERIC release under `data/external/nhs-eric/` and JMP workbooks under `data/external/who-unicef-jmp/`. `pnpm data:external` inspects those directories recursively and writes `data/processed/external-private.json` locally. Each source has its own extraction status. Private values have no public API route. The competition page uses a separate, explicitly reviewed subset of licensed ERIC aggregates and published JMP estimates.
 
 Use the [analyst submission guide](analysis/templates/README.md) for CSV observations and JSON findings, references, charts, methods and recommendations. Validate the example with `pnpm analyst:validate analysis/templates/decision` or plain Python. The software derives its own metrics and can be reviewed independently of analyst contributions.
 

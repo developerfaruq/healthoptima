@@ -4,8 +4,8 @@ export async function getJson(path: string, signal: AbortSignal): Promise<unknow
   if (!res.ok)
     throw new Error(
       res.status === 503
-        ? 'The official dataset is awaiting ingestion.'
-        : 'Could not load official evidence.',
+        ? 'The configured analytics data are unavailable.'
+        : 'Could not load analytical evidence.',
     );
   return res.json();
 }
@@ -21,7 +21,7 @@ export function LoadState({ error, retry }: { error: Error | null; retry: () => 
           </button>
         </>
       ) : (
-        'Loading official evidence…'
+        'Loading analytical evidence…'
       )}
     </Card>
   );

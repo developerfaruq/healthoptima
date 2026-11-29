@@ -23,7 +23,7 @@ RECORD = "Arithmetic mean of available regional records in each displayed period
 PEER = "Mean of regional records per country, then equal weight per country in each group."
 WAIT = "Waits are means of regional medians in weeks."
 SPEND = "USD per person is an annualized rate averaged over the period. Annual rates are not summed or adjusted for prices."
-DISEASE = "Recording, detection and access affect comparisons. Crude cardiovascular and cancer measures also reflect age composition. Each cohort covers only countries in the challenge."
+DISEASE = "Recording, detection and access affect comparisons. Crude cardiovascular and cancer measures also reflect age composition. Each cohort covers only countries in the dataset."
 
 
 def series(id, title, unit, time, group, values, method, source=SOURCE, chart=True):
@@ -55,7 +55,7 @@ def uk_eu(frame):
         group=lambda f: f.iso3.map(lambda code: "UK" if code == "GBR" else "EU peers"))
 
 
-def build_views(perf, workforce, country, systems, version):
+def build_views(perf, workforce, country, systems, version, category):
     attributes = country[["iso3", "country_name", "who_region", "income_group", "is_eu_member"]]
     q = perf.merge(attributes, on="iso3", validate="many_to_one").sort_values("date_id")
     w = workforce.merge(attributes, on="iso3", validate="many_to_one").merge(
@@ -230,9 +230,16 @@ def build_views(perf, workforce, country, systems, version):
         DISEASE,
     ]
     surveys = w[["iso3", "country_name", "system_code", "year", *ANNUAL]].to_dict("records")
+    demo = category == "demo_synthetic"
+    if demo:
+        for view_tables in tables.values():
+            for table in view_tables:
+                table["source"] = "HealthOptima demonstration generator · " + (
+                    "annual survey panel" if table["source"] == SURVEY else "quarterly performance panel")
     return {
-        key: dict(context=dict(category="official_synthetic", version=version,
-                               source=SURVEY if key == "workforce" else SOURCE),
+        key: dict(context=dict(category=category, version=version,
+                               source=(value[0]["source"])),
+
                   findings=facts[key], decisions=decisions.get(key, []), tables=value, surveys=surveys if key == "workforce" else [])
         for key, value in tables.items()
     }
