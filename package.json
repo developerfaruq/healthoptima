@@ -7,7 +7,7 @@
     "node": ">=22.13.0 <23"
   },
   "scripts": {
-    "dev": "pnpm --filter @healthoptima/shared build && pnpm -r --parallel --if-present dev",
+    "dev": "node scripts/check-dev-ports.mjs && pnpm --filter @healthoptima/shared build && pnpm -r --parallel --if-present dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm --filter @healthoptima/shared build && pnpm -r typecheck && tsc -p tests/tsconfig.json",
     "lint": "eslint .",

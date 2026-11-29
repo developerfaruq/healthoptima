@@ -10,3 +10,9 @@
 **/dist/
 **/node_modules/
 **/.env*
+**/public/
+**/*.csv
+**/*.xlsx
+**/*.sqlite*
+**/*.db
+**/*result_batch.json

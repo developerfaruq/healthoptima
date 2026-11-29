@@ -52,20 +52,27 @@ function read(operationId: string, summary: string, model: z.ZodType, parameters
     },
   };
 }
+function health(operationId: string, summary: string) {
+  return {
+    get: {
+      operationId,
+      summary,
+      responses: {
+        200: response('Ready', healthSchema),
+        503: response('Unavailable', healthSchema),
+      },
+    },
+  };
+}
 export const openapi = {
   openapi: '3.1.0',
   info: { title: 'HealthOptima API', version: '1.0.0' },
   paths: {
-    '/api/health': {
-      get: {
-        operationId: 'getHealth',
-        summary: 'Service and SQLite availability',
-        responses: {
-          200: response('Ready', healthSchema),
-          503: response('Unavailable', healthSchema),
-        },
-      },
-    },
+    '/api/health': health('getHealth', 'Service and SQLite availability'),
+    '/api/health/ready': health(
+      'getReadiness',
+      'Official snapshot and all required analytical views are available',
+    ),
     '/api/datasets/status': read(
       'datasetStatus',
       'Official source fingerprints, record counts and pooled survey correlation',

@@ -20,15 +20,9 @@ pnpm dev
 
 Open http://127.0.0.1:5173/#overview. The default development database is `data/processed/healthoptima.sqlite`. For a different location, pass the same absolute path to each database command with `--db /absolute/path/file.sqlite` and set `SQLITE_PATH` to that path for the API. An old `.env` specifying `:memory:` must be updated to use the prepared database. Development listens on loopback. The shell and hypothetical simulator also work with just the frozen pnpm install and `pnpm dev`.
 
-| Page                         | Review workflow                                                                                                                                                                                 |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/#overview` or `/#capacity` | Select country and historical quarter. Switch measures, inspect the quarterly evidence and phase means, review the proposed action and generate a printable or downloadable management exhibit. |
-| `/#workforce`                | Inspect annual Q4 burnout and vacancies for a country or for all regional records.                                                                                                              |
-| `/#resources`                | Change waste quantity, unit, time basis, target, optional disposal cost and currency. Inspect monthly and annual outputs.                                                                       |
-| `/#evidence`                 | Inspect provenance categories and supplementary source status.                                                                                                                                  |
-| `/#benchmark`                | Planned peer benchmarking workflow.                                                                                                                                                             |
+See the [workspace feature guide](docs/submission/FEATURES.md) for all pages and the [demo script](docs/submission/DEMO_SCRIPT.md) for a walkthrough. If the default ports are occupied, set separate values such as `PORT=3101 WEB_PORT=5174 pnpm dev`. The Vite proxy follows the API port.
 
-The API runs on port 3100. See `/api/openapi.json` for the endpoint contract. `/api/health` checks service and SQLite connectivity; `/api/datasets/status` checks official data readiness. The default review compares the UK's last historical quarter with its 2019 mean. The country selector includes the full 32-country cohort. No live hospital capacity or patient data is used.
+The default API port is 3100. See `/api/openapi.json` for the endpoint contract. `/api/health` checks connectivity, `/api/health/ready` checks the official snapshot, and `/api/datasets/status` identifies the analytical release.
 
 ```sh
 pnpm lint
@@ -43,16 +37,7 @@ Use Python 3 for the handoff tests. The full official acceptance tests run when 
 
 ## Production initialization
 
-Build the image on a workstation or CI runner. Prepare the versioned aggregate database offline with the commands above. Supply an approved snapshot to the runtime as a read-only file. The application does no Excel or raw CSV preprocessing at startup. For a local container check, run from the repository root:
-
-```sh
-docker build -t healthoptima:phase1 .
-docker run --rm --memory=512m --read-only -p 127.0.0.1:3100:3100 \
-  --mount "type=bind,src=$PWD/data/processed/healthoptima.sqlite,dst=/evidence/healthoptima.sqlite,readonly" \
-  -e SQLITE_PATH=/evidence/healthoptima.sqlite healthoptima:phase1
-```
-
-On a host without persistent storage, provision the approved snapshot from a private artifact store into an ephemeral volume before starting each replica. Verify its artifact checksum and the five source hashes returned by the status endpoint. Mount it readable by the container's node user. Roll back by restarting with the previous verified artifact. The image contains code and static assets; the CSVs and private external extract remain outside the build context. Without a supplied path the production service uses memory and reports that official data awaits ingestion.
+Prepare the official snapshot offline and supply it to the non-root runtime as a read-only file. The [deployment runbook](docs/submission/DEPLOYMENT.md) gives the required RumptyCloud settings, private artifact provisioning and rollback steps. The [technical handoff](docs/submission/APPLICATION_OVERVIEW.md) links to the methodology, demo, screenshots and representative board exhibit.
 
 ## Supplementary evidence and analyst handoff
 

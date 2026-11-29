@@ -625,7 +625,7 @@ th {
 }
 .input-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 16px;
   margin: 20px 0;
 }
@@ -635,6 +635,15 @@ th {
   text-decoration: underline;
   cursor: pointer;
   font-size: 14px;
+}
+.input-grid label {
+  min-width: 0;
+  align-content: start;
+}
+.input-grid input,
+.input-grid select {
+  min-width: 0;
+  width: 100%;
 }
 .compare-bars {
   display: grid;
@@ -775,4 +784,31 @@ th {
   width: 0.45rem;
   background: #197666;
   border-radius: 0.12rem;
+}
+
+.mobile-navigation {
+  display: none;
+}
+.sdg-label {
+  color: var(--teal);
+  background: #edf4ef;
+  border-radius: 1rem;
+  padding: 0.2rem 0.55rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  aside .mobile-navigation {
+    display: grid;
+    margin-bottom: 0.5rem;
+  }
+  aside .mobile-navigation select {
+    width: 100%;
+  }
+  aside nav {
+    display: none;
+  }
+  header .workspace-title {
+    display: none;
+  }
 }

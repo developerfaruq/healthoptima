@@ -1,10 +1,31 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { diversionInput, projectDiversion, wasteInputSchema } from '@healthoptima/shared';
 import { Card } from '@/components/ui/card';
 
 export function Diversion({ costOnly }: { costOnly: boolean }) {
   const [result, setResult] = useState<ReturnType<typeof projectDiversion>>();
   const [context, setContext] = useState({ currency: '', period: '', emissionSource: '' });
+  const form = useRef<HTMLFormElement>(null);
+  const [demo, setDemo] = useState(false);
+  function loadDemo() {
+    const element = form.current;
+    if (!element) return;
+    element.reset();
+    const example = {
+      quantity: costOnly ? '100' : '500',
+      target: '20',
+      currentCost: '2',
+      alternativeCost: '1',
+      implementationCost: '40',
+    };
+    for (const [name, value] of Object.entries(example)) {
+      const input = element.elements.namedItem(name);
+      if (input instanceof HTMLInputElement) input.value = value;
+    }
+    setDemo(true);
+    setResult(undefined);
+    setError('');
+  }
   const [error, setError] = useState('');
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,7 +41,7 @@ export function Diversion({ costOnly }: { costOnly: boolean }) {
       currentCost: number('currentCost'),
       alternativeCost: number('alternativeCost'),
       implementationCost: number('implementationCost'),
-      eligibilityConfirmed: costOnly || values.has('eligibility'),
+      eligibilityConfirmed: costOnly || demo || values.has('eligibility'),
       emissionFactor: number('emissionFactor'),
       emissionSource: emissionSource || undefined,
     });
@@ -38,7 +59,30 @@ export function Diversion({ costOnly }: { costOnly: boolean }) {
     <>
       <Card className="panel">
         <h2>{costOnly ? 'Disposal cost comparison' : 'Eligible treatment diversion'}</h2>
+        <div className="controls">
+          <button className="secondary" type="button" onClick={loadDemo}>
+            Load demonstration
+          </button>
+          {demo && (
+            <button
+              className="secondary"
+              type="button"
+              onClick={() => {
+                form.current?.reset();
+                setDemo(false);
+                setResult(undefined);
+                setError('');
+              }}
+            >
+              Clear demonstration
+            </button>
+          )}
+        </div>
+        {demo && (
+          <p className="source-tag">Demonstration inputs · eligibility and rates are assumed</p>
+        )}
         <form
+          ref={form}
           onSubmit={submit}
           onChange={() => {
             setResult(undefined);
@@ -49,7 +93,9 @@ export function Diversion({ costOnly }: { costOnly: boolean }) {
             <label>
               {costOnly
                 ? 'Quantity affected by the cost change'
-                : 'Locally verified eligible waste quantity'}
+                : demo
+                  ? 'Assumed eligible waste quantity'
+                  : 'Locally verified eligible waste quantity'}
               <input type="number" name="quantity" min="0" step="any" required />
             </label>
             <label>
@@ -105,7 +151,7 @@ export function Diversion({ costOnly }: { costOnly: boolean }) {
               </>
             )}
           </div>
-          {!costOnly && (
+          {!costOnly && !demo && (
             <p>
               <label className="check-label">
                 <input type="checkbox" name="eligibility" required /> Qualified local personnel
@@ -125,7 +171,9 @@ export function Diversion({ costOnly }: { costOnly: boolean }) {
       {result && (
         <Card className="panel" role="status">
           <h2>Potential {context.period} change</h2>
-          <small>Hypothetical scenario · user-supplied inputs</small>
+          <small>
+            Hypothetical scenario · {demo ? 'demonstration inputs' : 'user-supplied inputs'}
+          </small>
           {!costOnly && (
             <p>Waste diverted to an eligible treatment route · {format(result.divertedKg)} kg</p>
           )}

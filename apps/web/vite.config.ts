@@ -11,6 +11,10 @@ export default defineConfig(({ mode }) => {
     envDir: root,
     plugins: [react(), tailwindcss()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src/', import.meta.url)) } },
-    server: { host: '127.0.0.1', proxy: { '/api': `http://${host}:${env.PORT || 3100}` } },
+    server: {
+      host: '127.0.0.1',
+      port: Number(env.WEB_PORT ?? 5173),
+      proxy: { '/api': `http://${host}:${env.PORT || 3100}` },
+    },
   };
 });

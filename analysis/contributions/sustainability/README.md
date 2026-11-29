@@ -65,3 +65,10 @@ node analysis/scripts/validate-import.mjs "$phase2_private_dir/result_batch.json
 The corrected output is local and access-restricted. Keep the original
 analyst figures and derived files on the contribution ref while clearance
 and the figure revisions are pending.
+
+The Phase 3 review can generate a private chart pack from the same validated
+result batch by adding `--charts "$phase2_private_dir/charts.html"`.
+Its paired stream cost, trust adoption, and unweighted JMP charts supersede
+the corresponding original PR charts for internal review. The original
+global scenario chart remains archived and withdrawn. Keep the HTML output
+with the private batch, outside the competition submission and runtime.

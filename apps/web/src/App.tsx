@@ -2,7 +2,7 @@ import { Inventory } from './features/Inventory';
 import { WasteSimulator } from './features/WasteSimulator';
 import { IntelligencePage } from './features/Intelligence';
 import { Executive } from './features/Executive';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { healthSchema, categoryLabels } from '@healthoptima/shared';
 import { LazyMotion, domAnimation, MotionConfig, m } from 'motion/react';
@@ -65,6 +65,22 @@ function Evidence() {
     <>
       <h1>Evidence guide</h1>
       <p className="intro">Check the origin of a finding before using it in a decision.</p>
+      <Card className="panel">
+        <h2>Measurement rules</h2>
+        <p>
+          Official operations data use one record per fictional region and quarter. Workforce uses
+          one Q4 survey per region and year. Peer series average regions within each country, then
+          give each country equal weight.
+        </p>
+        <p>
+          Elective waits summarize regional medians. Spending is annualized USD per person. Source
+          records lack patient-level and bed-level denominators.
+        </p>
+        <p>
+          Team ImpactForge aligns the waste and inventory workflows with SDG 12, Responsible
+          Consumption and Production.
+        </p>
+      </Card>
       <div className="sources">
         {(Object.keys(sourceNotes) as (keyof typeof sourceNotes)[]).map((key) => (
           <Card className="source-card" key={key}>
@@ -105,6 +121,11 @@ export function App() {
     ? requested
     : 'overview';
   const selected = intelligence.find((item) => item.id === page);
+  useEffect(() => {
+    if (!hash) return;
+    window.scrollTo(0, 0);
+    document.getElementById('content')?.focus({ preventScroll: true });
+  }, [hash]);
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
@@ -126,6 +147,25 @@ export function App() {
               </span>
               HealthOptima
             </a>
+            <label className="mobile-navigation">
+              Workspace
+              <select
+                value={page}
+                onChange={(event) => {
+                  window.location.hash = event.target.value;
+                }}
+              >
+                {navigation.map(([label, items]) => (
+                  <optgroup label={label} key={label}>
+                    {items.map((item) => (
+                      <option value={item.id} key={item.id}>
+                        {item.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
             <nav aria-label="Workspace">
               {navigation.map(([label, items]) => (
                 <div className="nav-group" key={label}>
@@ -146,8 +186,8 @@ export function App() {
             <div className="team">
               <Activity size={20} />
               <div>
-                <strong>ImpactForge</strong>
-                <small>Engineering a sustainable future</small>
+                <strong>Team ImpactForge</strong>
+                <small>10Alytics Global Hackathon</small>
               </div>
             </div>
           </aside>
@@ -155,7 +195,10 @@ export function App() {
             <header>
               <span>
                 <PanelTop size={16} />
-                Operations intelligence
+                <span className="workspace-title">Operations intelligence</span>
+                <span className="sdg-label" title="Responsible consumption and production">
+                  SDG 12
+                </span>
               </span>
               <Status />
             </header>

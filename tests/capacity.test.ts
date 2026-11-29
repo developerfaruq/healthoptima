@@ -61,6 +61,7 @@ describe.skipIf(!officialAvailable)('fresh official import and HTTP results', ()
       await (await import('node:fs/promises')).rm(folder, { recursive: true, force: true });
   });
   it('retains source grains and matches phase means, temporal extremes and survey correlation', async () => {
+    await request(app).get('/api/health/ready').expect(200);
     const catalog = (await request(app).get('/api/countries').expect(200)).body;
     expect(catalog.countries).toHaveLength(32);
     const phases = (await request(app).get('/api/recovery').expect(200)).body.phases as {

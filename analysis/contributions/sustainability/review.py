@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import csv
+from html import escape
 from datetime import datetime, timezone
 import json
 import math
@@ -151,17 +152,59 @@ def build(root):
                 analyst="Avni (PR #2), reviewed by Team ImpactForge", results=prepared, recommendations=[])
 
 
+def private_charts(batch):
+    def chart(title, items, scale):
+        bars = []
+        for item in items:
+            source = item["source"]
+            start, end = item["period"]["start"], item["period"]["end"]
+            value = item["value"]
+            bars.append(
+                f'<li><strong>{escape(item["metric"])}</strong> · {value:,.2f} {escape(item["unit"])}'
+                f'<meter min="0" max="{scale}" value="{value}">{value}</meter>'
+                f'<p>{escape(source["title"])} · {escape(source["category"])} · {start} to {end}. '
+                f'{escape(item["denominator"])}. {escape(" ".join(item["limitations"]))}</p></li>')
+        return f'<section><h2>{escape(title)}</h2><ul>{"".join(bars)}</ul></section>'
+
+    results = batch["results"]
+    paired = [item for item in results if item["id"].startswith("eric_paired")]
+    reuse = [item for item in results if item["id"] == "eric_reuse"]
+    jmp = [item for item in results if "reporting-country mean" in item["metric"]]
+    return (
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>Private sustainability review</title>'
+        '<style>body{font:1rem system-ui;max-width:54rem;margin:2rem auto;padding:0 1rem;color:#193c3a}'
+        'li{margin:1.25rem 0}meter{display:block;width:100%;height:1.5rem}</style>'
+        '<h1>Private sustainability review</h1><p>Avni Gupta · Team ImpactForge · Clearance pending</p>'
+        '<p>These diagrams supersede the corresponding historical PR #2 figures for internal review. '
+        'The original aggregate savings scenario has been withdrawn.</p>'
+        + chart("ERIC paired reported cost per tonne", paired, max(i["value"] for i in paired) * 1.1)
+        + chart("ERIC trust reuse adoption", reuse, 100)
+        + chart("JMP unweighted averages of reporting countries", jmp, 100)
+        + '</html>')
+
+
+def write_private(path, content):
+    with open(path, "x", encoding="utf-8",
+              opener=lambda path, flags: os.open(path, flags, 0o600)) as out:
+        out.write(content)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT / "data/external")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--charts", type=Path, help="Optional new private HTML report path")
     args = parser.parse_args()
     path = args.output.resolve()
+    charts = args.charts.resolve() if args.charts else None
     allowed = [ROOT / "data/processed", Path("/tmp")]
-    if not any(path.is_relative_to(parent) for parent in allowed):
-        parser.error("Choose an unused output path in data/processed or /tmp.")
+    for target in [path, charts] if charts else [path]:
+        if target.exists() or not any(target.is_relative_to(parent) for parent in allowed):
+            parser.error("Choose unused output paths in data/processed or /tmp.")
+    if path == charts:
+        parser.error("Choose distinct batch and chart paths.")
     batch = build(args.root)
-    with open(path, "x", encoding="utf-8",
-                   opener=lambda path, flags: os.open(path, flags, 0o600)) as out:
-        json.dump(batch, out, indent=2, allow_nan=False)
+    write_private(path, json.dumps(batch, indent=2, allow_nan=False))
+    if charts:
+        write_private(charts, private_charts(batch))
     print(f"Wrote {len(batch['results'])} private observations to {path}")
