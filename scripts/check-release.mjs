@@ -22,7 +22,7 @@ for (let attempt = 0; ; attempt += 1) {
     )
   )
     break;
-  if (attempt === 30) throw new Error('Official snapshot readiness did not reach HTTP 200.');
+  if (attempt === 30) throw new Error('Configured snapshot readiness did not reach HTTP 200.');
   await delay(250);
 }
 await status('/api/health', 200);
@@ -38,6 +38,9 @@ for (const path of [
   '/data/external/nhs-eric',
   '/data/processed/external-private.json',
   '/healthoptima.sqlite',
+  '/data/processed/healthoptima-demo.sqlite',
+  '/data/processed/healthoptima-competition.sqlite',
+  '/data/processed/healthoptima-competition.sqlite.sha256',
   '/data/healthoptima.sqlite',
   '/api/intelligence/sustainability',
 ])
@@ -45,8 +48,11 @@ for (const path of [
 await status('/api/intelligence/workforce?country=GBR&year=2025', 400);
 await status('/api/capacity?country=GBR&country=CAN', 400);
 const report = await (await status('/api/datasets/status', 200)).json();
-assert.equal(report.category, 'official_synthetic');
-assert.equal(report.records.workforce, 1484);
+const { mode } = await (await status('/api/config', 200)).json();
+assert.ok(mode === 'demo' || mode === 'official');
+const category = mode === 'demo' ? 'demo_synthetic' : 'official_synthetic';
+assert.equal(report.category, category);
+assert.equal(report.records.workforce, mode === 'demo' ? 189 : 1484);
 
 const views = [
   '/api/capacity?country=GBR',
@@ -68,7 +74,7 @@ await Promise.all(
         const before = globalThis.performance.now();
         const response = await status(views[index % views.length], 200);
         const payload = await response.json();
-        assert.equal(payload.context.category, 'official_synthetic');
+        assert.equal(payload.context.category, category);
         timings.push(globalThis.performance.now() - before);
       }
     })(),
@@ -77,6 +83,7 @@ await Promise.all(
 timings.sort((a, b) => a - b);
 process.stdout.write(
   JSON.stringify({
+    mode,
     samples,
     concurrency,
     durationMs: Math.round(globalThis.performance.now() - start),

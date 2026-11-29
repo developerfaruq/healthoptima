@@ -12,6 +12,6 @@ Assign the elective care manager to review cancellations and unused staffed sess
 - Pooled vacancies and burnout had a descriptive **Pearson r of 0.580 across 1,484 paired regional surveys**.
 - Annualized spending averaged **USD 4,781 per UK resident** and **USD 5,537 per person** for the ten equally weighted EU peers over 2018–2024.
 
-These are synthetic scenario findings. Operational changes and resource savings are proposed or hypothetical. The competition-use status of external sustainability evidence remains pending.
+These are synthetic scenario findings. Operational changes and resource savings are proposed or hypothetical. The competition release presents a reviewed external evidence subset with source and licence labels.
 
 [Features](FEATURES.md) · [Measurement methods](METHODOLOGY.md) · [Four-minute demo](DEMO_SCRIPT.md) · [Example board PDF](board-exhibit.pdf)

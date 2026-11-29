@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { analyticalCategorySchema } from './provenance.js';
 
 export const intelligenceView = z.enum([
   'recovery',
@@ -26,7 +27,7 @@ const survey = z.object({
 });
 export const intelligenceSnapshot = z.object({
   context: z.object({
-    category: z.literal('official_synthetic'),
+    category: analyticalCategorySchema,
     source: z.string(),
     version: z.string(),
   }),

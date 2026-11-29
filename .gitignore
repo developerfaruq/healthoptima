@@ -87,3 +87,7 @@ service-account*.json
 # Reviewed aggregate handoff tables and the fabricated tutorial example.
 !/analysis/templates/decision/observations.csv
 !/analysis/contributions/*/*/observations.csv
+
+# Individually reviewed official competition serving artifact and checksum.
+!/data/processed/healthoptima-competition.sqlite
+!/data/processed/healthoptima-competition.sqlite.sha256

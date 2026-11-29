@@ -1,3 +1,4 @@
+import { intelligenceView, type AnalyticalCategory } from '@healthoptima/shared';
 import { createClient } from '@libsql/client/sqlite3';
 import { drizzle } from 'drizzle-orm/libsql';
 import { sql } from 'drizzle-orm';
@@ -18,14 +19,37 @@ export function openDatabase(path: string) {
   };
 }
 
-export async function verifySnapshot(db: ReturnType<typeof openDatabase>['db']) {
-  const row = await db.get<{ ready: number }>(sql`
-    SELECT r.singleton AS ready FROM release r
-    WHERE r.singleton=1 AND json_extract(r.manifest,'$.category')='official_synthetic'
-      AND (SELECT COUNT(*) FROM intelligence
-        WHERE view IN ('recovery','benchmark','expenditure','workforce','disease'))=5
-      AND EXISTS(SELECT 1 FROM capacity WHERE iso3='ALL' AND period='2024 Q4')
-      AND EXISTS(SELECT 1 FROM workforce_summary WHERE iso3='ALL' AND year=2024)
+type Store = ReturnType<typeof openDatabase>['db'];
+
+export async function readRelease(db: Store, category: AnalyticalCategory) {
+  const [table] = await db.all(
+    sql`SELECT name FROM sqlite_master WHERE type='table' AND name='release'`,
+  );
+  if (!table) return undefined;
+  const [release] = await db.all<{ version: string }>(sql`
+    SELECT json_extract(manifest,'$.version') AS version FROM release
+    WHERE singleton=1 AND json_extract(manifest,'$.schemaVersion')=1
+      AND json_extract(manifest,'$.category')=${category}
+      AND typeof(json_extract(manifest,'$.version'))='text'
   `);
-  if (!row?.ready) throw new Error('Official snapshot awaiting ingestion');
+  return release;
+}
+
+export async function verifySnapshot(db: Store, category: AnalyticalCategory) {
+  const release = await readRelease(db, category);
+  if (!release) throw new Error('Expected snapshot release unavailable');
+  const views = await db.all<{ view: string }>(sql`
+    SELECT view FROM intelligence
+    WHERE json_extract(payload,'$.context.category')=${category}
+      AND json_extract(payload,'$.context.version')=${release.version}
+      AND json_array_length(payload,'$.tables')>0
+  `);
+  const capacity = await db.get(sql`
+    SELECT 1 AS ready FROM capacity WHERE iso3='ALL' AND period='2024 Q4'
+      AND EXISTS(SELECT 1 FROM capacity WHERE iso3='ALL' AND period LIKE '2019 Q%')
+      AND EXISTS(SELECT 1 FROM workforce_summary WHERE iso3='ALL' AND year=2024)
+      AND EXISTS(SELECT 1 FROM countries)
+  `);
+  if (!capacity || !intelligenceView.options.every((key) => views.some((row) => row.view === key)))
+    throw new Error('Expected snapshot is incomplete');
 }

@@ -15,7 +15,13 @@ const format = (n: number | null) =>
   n?.toLocaleString('en', { maximumFractionDigits: 3 }) ?? 'Unavailable';
 type View = (typeof intelligenceView.options)[number];
 
-function Series({ table }: { table: Intelligence['tables'][number] }) {
+function Series({
+  table,
+  category,
+}: {
+  table: Intelligence['tables'][number];
+  category: Intelligence['context']['category'];
+}) {
   const [group, setGroup] = useState('');
   const groups = [...new Set(table.rows.map((r) => r.group))].sort();
   const rows = table.rows.filter((r) => !group || r.group === group);
@@ -43,7 +49,7 @@ function Series({ table }: { table: Intelligence['tables'][number] }) {
         </Suspense>
       )}
       <small>
-        {categoryLabels.official_synthetic} · {table.source}
+        {categoryLabels[category]} · {table.source}
       </small>
       <details open={!table.chart}>
         <summary>Values, coverage and method</summary>
@@ -142,7 +148,7 @@ function WorkforceScatter({ data }: { data: Intelligence }) {
             <p>No paired surveys in this selection.</p>
           )}
           <small>
-            {categoryLabels.official_synthetic} · {selected.context.source}
+            {categoryLabels[selected.context.category]} · {selected.context.source}
           </small>
           <details onToggle={(event) => setShowRows(event.currentTarget.open)}>
             <summary>Inspect regional survey records</summary>
@@ -298,7 +304,7 @@ export function IntelligencePage({ view, title }: { view: View; title: string })
           )}
           {view === 'expenditure' && <SpendingComparison data={result.data} />}
           {result.data.tables.map((table) => (
-            <Series key={table.id} table={table} />
+            <Series key={table.id} table={table} category={result.data.context.category} />
           ))}
         </>
       )}

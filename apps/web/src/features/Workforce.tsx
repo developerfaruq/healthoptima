@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { catalogSchema, workforceSchema } from '@healthoptima/shared';
+import { categoryLabels, catalogSchema, workforceSchema } from '@healthoptima/shared';
 import { Card } from '@/components/ui/card';
 import { getJson, LoadState } from './query';
 export function Workforce() {
@@ -42,7 +42,9 @@ export function Workforce() {
           </div>
           {r && peak ? (
             <Card className="panel">
-              <span className="eyebrow">Synthetic official challenge data · workforce.csv</span>
+              <span className="eyebrow">
+                {categoryLabels[r.context.category]} · {r.context.source}
+              </span>
               <h2>Peak burnout in {peak.year}</h2>
               <p>
                 The mean annual burnout index reached {peak.burnout_index.toFixed(2)} points across{' '}

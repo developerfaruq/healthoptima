@@ -1,6 +1,13 @@
 import { useRef } from 'react';
 import { FileText, Printer, Download } from 'lucide-react';
-import { decisionSummary, metricKeys, metrics, type CapacityReview } from '@healthoptima/shared';
+import {
+  categoryLabels,
+  demoNotice,
+  decisionSummary,
+  metricKeys,
+  metrics,
+  type CapacityReview,
+} from '@healthoptima/shared';
 
 function saveText(review: CapacityReview) {
   const url = URL.createObjectURL(
@@ -22,7 +29,12 @@ export function Exhibit({ review: r }: { review: CapacityReview }) {
         <FileText size={16} />
         Generate board exhibit
       </button>
-      <dialog ref={dialog} className="exhibit" aria-labelledby="exhibit-title">
+      <dialog
+        ref={dialog}
+        className="exhibit"
+        data-demo={r.context.category === 'demo_synthetic' || undefined}
+        aria-labelledby="exhibit-title"
+      >
         <div className="exhibit-tools">
           <button className="secondary" onClick={() => dialog.current?.close()}>
             Close exhibit
@@ -33,8 +45,13 @@ export function Exhibit({ review: r }: { review: CapacityReview }) {
         <p>
           {r.current.period} · {a.priority} management priority
         </p>
+        {r.context.category === 'demo_synthetic' && (
+          <p>
+            <strong>Demonstration data.</strong> {demoNotice}
+          </p>
+        )}
         <table>
-          <caption>Synthetic official challenge data · regional-record means</caption>
+          <caption>{categoryLabels[r.context.category]} · regional-record means</caption>
           <thead>
             <tr>
               <th>Indicator</th>
@@ -88,7 +105,7 @@ export function Exhibit({ review: r }: { review: CapacityReview }) {
         </p>
         <p className="digest">
           <small>
-            Synthetic official challenge data · {r.context.source} · release {r.context.version}
+            {categoryLabels[r.context.category]} · {r.context.source} · release {r.context.version}
           </small>
         </p>
         <div className="exhibit-tools">

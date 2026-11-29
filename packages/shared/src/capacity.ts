@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { analyticalCategorySchema, categoryLabels, demoNotice } from './provenance.js';
 
 export const metrics = {
   elective_wait_weeks: { label: 'Elective wait', unit: 'weeks', changeUnit: 'weeks' },
@@ -100,7 +101,7 @@ export function buildReview(series: Quarter[], persistence: number) {
 
 export const countrySchema = z.object({ iso3: z.string(), name: z.string() });
 export const contextSchema = z.object({
-  category: z.literal('official_synthetic'),
+  category: analyticalCategorySchema,
   source: z.string(),
   version: z.string(),
   method: z.string(),
@@ -138,7 +139,8 @@ export function decisionSummary(r: CapacityReview) {
   const a = r.recommendation;
   return [
     `HealthOptima management exhibit — ${r.country.name} · ${r.current.period}`,
-    'Synthetic official challenge data | Proposed management action',
+    `${categoryLabels[r.context.category]} | Proposed management action`,
+    ...(r.context.category === 'demo_synthetic' ? [demoNotice] : []),
     '',
     ...metricKeys.map(
       (k) =>

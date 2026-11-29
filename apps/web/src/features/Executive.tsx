@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Database, ClipboardList, CalendarDays, Activity } from 'lucide-react';
 import {
   catalogSchema,
+  categoryLabels,
   reviewSchema,
   recordMean,
   metrics,
@@ -73,7 +74,7 @@ export function Executive() {
             </label>
             <span className="source-tag">
               <Database size={14} />
-              Synthetic official challenge data
+              {categoryLabels[catalog.data.context.category]}
             </span>
           </div>
           {!r || !rec ? (
@@ -155,7 +156,7 @@ export function Executive() {
                   </label>
                 </details>
                 <small>
-                  Source · synthetic official challenge data, fact_health_performance.csv
+                  {categoryLabels[r.context.category]} · {r.context.source}
                 </small>
                 {(r.proposals ?? []).slice(1).map(
                   (p) =>
@@ -211,11 +212,13 @@ export function Executive() {
                 <Suspense fallback={<p>Loading trend…</p>}>
                   <Trend review={r} metric={metric} />
                 </Suspense>
-                <small>Synthetic official challenge data · fact_health_performance.csv</small>
+                <small>
+                  {categoryLabels[r.context.category]} · {r.context.source}
+                </small>
                 <details>
                   <summary>Inspect quarterly evidence and methodology</summary>
                   <p>
-                    {r.context.method} Source files: {r.context.source}. Baseline:{' '}
+                    {r.context.method} Source: {r.context.source}. Baseline:{' '}
                     {r.baseline.observations} region-quarter records. Latest selected quarter:{' '}
                     {r.current.observations}.
                   </p>
@@ -250,8 +253,8 @@ export function Executive() {
                   <summary>Compare pandemic phases through {r.current.period}</summary>
                   <table>
                     <caption>
-                      {metrics[metric].label} ({metrics[metric].unit}) · synthetic official
-                      challenge data
+                      {metrics[metric].label} ({metrics[metric].unit}) ·{' '}
+                      {categoryLabels[r.context.category]}
                     </caption>
                     <thead>
                       <tr>

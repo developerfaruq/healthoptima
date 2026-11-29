@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import {
   catalogSchema,
+  analyticalCategorySchema,
+  modeResponseSchema,
   healthSchema,
   intelligenceResponse,
   intelligenceView,
@@ -12,7 +14,7 @@ const country = {
   name: 'country',
   in: 'query',
   schema: { type: 'string', pattern: '^[A-Z]{3}$', default: 'ALL' },
-  description: 'Official ISO3 country code or ALL.',
+  description: 'Country code from the selected dataset or ALL.',
 };
 const period = {
   name: 'period',
@@ -28,7 +30,7 @@ const error = z.object({ error: z.string() });
 const status = z.object({
   version: z.string(),
   schemaVersion: z.literal(1),
-  category: z.literal('official_synthetic'),
+  category: analyticalCategorySchema,
   sha256: z.record(z.string(), z.string()),
   records: z.record(z.string(), z.number()),
   vacancyBurnoutPearson: z.number(),
@@ -71,11 +73,12 @@ export const openapi = {
     '/api/health': health('getHealth', 'Service and SQLite availability'),
     '/api/health/ready': health(
       'getReadiness',
-      'Official snapshot and all required analytical views are available',
+      'Configured snapshot and all required analytical views are available',
     ),
+    '/api/config': read('getConfiguration', 'Active analytics data mode', modeResponseSchema),
     '/api/datasets/status': read(
       'datasetStatus',
-      'Official source fingerprints, record counts and pooled survey correlation',
+      'Snapshot fingerprints, record counts and pooled survey correlation',
       status,
     ),
     '/api/countries': read(
@@ -97,7 +100,7 @@ export const openapi = {
     ),
     '/api/intelligence/{view}': read(
       'intelligence',
-      'Official challenge comparisons and paired workforce evidence',
+      'Selected dataset comparisons and paired workforce evidence',
       intelligenceResponse,
       [
         {

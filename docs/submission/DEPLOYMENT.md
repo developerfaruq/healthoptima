@@ -1,70 +1,89 @@
-# RumptyCloud deployment runbook
+# RumptyCloud deployment
 
-The release image serves Express and the compiled React assets from one port. It needs a separately provisioned, organizer-approved SQLite snapshot. The default in-memory database preserves the shell and local tools. It returns 503 from official-data routes and readiness until an official snapshot is supplied.
+## Official competition release
 
-## Build the two release artifacts
+The hackathon administrator approved public application use of the official
+challenge dataset and properly referenced supplementary research. The app still
+labels official measurements as synthetic. It serves a precomputed SQLite
+snapshot outside the public assets directory. The snapshot is never offered as
+an HTTP download.
 
-Use the project root and Node 22 with pnpm 10.4.1. Place the five authorized challenge CSVs in `data/raw/` with the supplied dictionary in `docs/`.
+### Prepare the GitHub build artifact
+
+From the repository root, use Node 22, pnpm 10.4.1 and the project Python
+environment. Place the original CSVs and supplied data dictionary in their
+ignored local paths. Run the validated offline ingest, audit, integrity checks
+and checksum generation together.
 
 ```bash
 pnpm install --frozen-lockfile
 python3 -m venv .venv
 .venv/bin/pip install -r analysis/requirements.txt
-pnpm db:init
-pnpm data:ingest
-diff -u docs/DATA_AUDIT.md <(.venv/bin/python analysis/scripts/audit.py)
-pnpm data:status
-sha256sum data/processed/healthoptima.sqlite
-docker build -t healthoptima:release .
+.venv/bin/python analysis/scripts/prepare_competition.py
+(cd data/processed && sha256sum --strict --check healthoptima-competition.sqlite.sha256)
+pnpm test
+docker build -t healthoptima:competition .
 ```
 
-Record the file checksum and the source release fingerprint. The snapshot must contain only the official synthetic serving tables and provenance metadata in the manifest. Do not stage the raw CSVs, external files, private extracts or SQLite snapshots in Git. Copy the verified snapshot as a private artifact outside any public document root. Run ingestion locally and stop it before copying the resulting file. Verify the checksum again after transfer.
+The proposed private-repository exception covers exactly two paths:
 
-## Managed Web Service settings
+- `data/processed/healthoptima-competition.sqlite`
+- `data/processed/healthoptima-competition.sqlite.sha256`
 
-After release authorization, create a **Compute → Deployments → Web Service/Backend** from the approved repository and branch. Use the repository root, Dockerfile build, and a 512 MiB plan if offered. Disable automatic deployment until the first release is approved. Retain the image start command. [RumptyCloud deployment setup](https://docs.rumptycloud.com/deployments/create-a-deployment/) · [GitHub integration](https://docs.rumptycloud.com/deployments/github-deploy/)
+Include both files in the authorized release revision so the GitHub builder
+receives them. The database contains only the five serving tables. It keeps
+the synthetic region-year survey fields needed by the interactive chart.
+Its checksum file must contain one SHA-256 entry with the exact artifact
+filename. Docker verifies the pair and copies the database as read-only for
+the non-root runtime. Local SQLite files, sidecars, the raw CSVs, credentials,
+private extracts and all other generated files stay excluded.
 
-| Setting             | Value                                                                                   |
-| ------------------- | --------------------------------------------------------------------------------------- |
-| Port                | `8080` in RumptyCloud. The platform injects `PORT`.                                     |
-| Bind address        | `HOST=0.0.0.0`                                                                          |
-| Runtime environment | `NODE_ENV=production`                                                                   |
-| Snapshot path       | `SQLITE_PATH=/data/healthoptima.sqlite`                                                 |
-| Readiness path      | `/api/health/ready`                                                                     |
-| Persistent storage  | Mount `/data` only if using the managed volume for the separately provisioned snapshot. |
+### RumptyCloud configuration
 
-The platform documentation describes the deployment volume but does not document a direct file-upload path into it. Before using managed deployment, arrange a supported private provisioning path with the workspace owner and verify the file exists and is readable to the image's `node` user. Use the VM path below where direct artifact transfer is required. Keep the snapshot read-only at the mount or OS permission level. The server also enables SQLite query-only mode. The platform terminates HTTPS on managed deployments. [Ports and readiness](https://docs.rumptycloud.com/deployments/ports/) · [Persistent storage](https://docs.rumptycloud.com/deployments/persistent-storage/)
+Once authorized, build the release revision from the private GitHub
+repository using these settings. [RumptyCloud GitHub deployments](https://docs.rumptycloud.com/deployments/github-deploy/) · [Ports and health checks](https://docs.rumptycloud.com/deployments/ports/)
 
-## Direct artifact provisioning on a RumptyCloud VM
+| Setting         | Official competition release                                        |
+| --------------- | ------------------------------------------------------------------- |
+| Application     | Web Service/Backend                                                 |
+| Build           | Dockerfile at repository root, default target                       |
+| Memory          | 512 MiB                                                             |
+| Port            | 8080. RumptyCloud injects `PORT`.                                   |
+| Environment     | `DATA_MODE=official`, `NODE_ENV=production`, `HOST=0.0.0.0`         |
+| SQLite override | Remove `SQLITE_PATH` to use the bundled approved artifact.          |
+| Readiness check | `/api/health/ready`                                                 |
+| Start command   | Retain the image default.                                           |
+| Storage         | None for a new service. An existing empty `/data` mount can remain. |
 
-Use an authorized Docker-enabled VM with an existing TLS proxy or load balancer, and set `HEALTHOPTIMA_VM` to its real RumptyCloud VM name. Use a VM with enough headroom for Docker and TLS in addition to the app. Create or use a private artifact directory that the Docker daemon can read. Substitute the remote absolute directory if the VM account differs.
+Readiness expects an official release and all five official analytical views.
+A missing or mismatched artifact leaves readiness at HTTP 503. After a
+deployment, confirm `/api/health/ready` returns 200, `/api/config` returns
+`{"mode":"official"}`, and `/api/datasets/status` identifies the expected
+manifest and source hashes. Check the executive view and one board export.
+Roll back the image to restore its matching snapshot. No runtime download,
+data ingestion, or persistent volume is required.
+
+### Local container verification
 
 ```bash
-docker image save healthoptima:release | gzip > /tmp/healthoptima-release-image.tar.gz
-rumpty exec "$HEALTHOPTIMA_VM" -- mkdir -m 0700 /tmp/healthoptima-stage
-rumpty copy /tmp/healthoptima-release-image.tar.gz "$HEALTHOPTIMA_VM:/tmp/healthoptima-stage/image.tar.gz"
-rumpty copy data/processed/healthoptima.sqlite "$HEALTHOPTIMA_VM:/tmp/healthoptima-stage/healthoptima.sqlite"
-rumpty exec "$HEALTHOPTIMA_VM" -- sha256sum /tmp/healthoptima-stage/healthoptima.sqlite
+docker run --rm --read-only --memory=512m --memory-swap=512m \\
+  -p 127.0.0.1:13100:8080 -e PORT=8080 -e DATA_MODE=official healthoptima:competition
+# In another terminal
+node scripts/check-release.mjs http://127.0.0.1:13100
 ```
 
-After comparing the checksum, run these commands on that VM as the operator. Use an approved persistent host path. The example assumes a fresh container name. A later rollout uses a new versioned image and snapshot so the last verified pair remains available for rollback.
+## Demo and local official modes
 
-```bash
-sudo install -d /srv/healthoptima
-sudo install -m 0444 /tmp/healthoptima-stage/healthoptima.sqlite /srv/healthoptima/healthoptima.sqlite
-sudo docker load -i /tmp/healthoptima-stage/image.tar.gz
-sudo docker run -d --name healthoptima --restart unless-stopped \
-  --read-only --memory=512m --memory-swap=512m --cap-drop=ALL \
-  --security-opt no-new-privileges -p 127.0.0.1:13100:8080 \
-  -e PORT=8080 -e HOST=0.0.0.0 -e NODE_ENV=production \
-  -e SQLITE_PATH=/data/healthoptima.sqlite \
-  --mount type=bind,source=/srv/healthoptima/healthoptima.sqlite,target=/data/healthoptima.sqlite,readonly \
-  healthoptima:release
-curl --fail http://127.0.0.1:13100/api/health/ready
-```
+The Dockerfile retains the independently fabricated demo build, even when the
+official pair is absent. Set `DATA_MODE=demo` to select the bundled demo and its
+demo labels. An old `SQLITE_PATH` is ignored in demo mode. Locally the API still
+defaults to official mode and uses `pnpm data:ingest` and `pnpm dev`. An explicit
+`SQLITE_PATH` remains available in official mode for an authorized separate
+snapshot.
 
-Route the authorized HTTPS hostname through the VM's TLS proxy to `127.0.0.1:13100`. Leave that container port private. Follow the provider's documented destination format for VM copies. [RumptyCloud VM deployment and artifact transfer](https://docs.rumptycloud.com/virtual-machines/deploy/)
+## Supplementary sources
 
-## Validate and roll back
-
-Use the issued service URL with `node scripts/check-release.mjs <service-url>`. Check the official release fingerprint in `/api/datasets/status`, the executive view, workforce filter and board export. Restart once and confirm readiness and the same fingerprint. If readiness fails, check the listen address, injected port, mounted file permissions and whether the snapshot contains all five intelligence views. Roll back the image and snapshot together. No cloud service was created during release review.
+The public competition page shows an allowlisted NHS ERIC summary and
+published WHO/UNICEF JMP estimates, separate from the official challenge
+data. Workbooks, country-level extracts, unreviewed results and global impact
+projections stay outside the release. [Publication review](SUSTAINABILITY_SOURCES.md)

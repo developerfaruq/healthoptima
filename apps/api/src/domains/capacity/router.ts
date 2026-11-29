@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { sql } from 'drizzle-orm';
 import {
   buildReview,
+  type AnalyticalCategory,
   quarterSchema,
   recordMean,
   countrySchema,
@@ -27,31 +28,18 @@ const reviewSelection = selection.extend({
     .default('2024 Q4'),
   persistence: z.coerce.number().int().min(1).max(4).default(2),
 });
-const context = (version: string) => ({
-  category: 'official_synthetic' as const,
-  source: 'fact_health_performance.csv · health_system.csv · date.csv · country.csv',
+const context = (version: string, category: AnalyticalCategory) => ({
+  category,
+  source:
+    category === 'demo_synthetic'
+      ? 'HealthOptima demonstration generator · quarterly performance panel'
+      : 'fact_health_performance.csv · health_system.csv · date.csv · country.csv',
   version,
   method:
     'Unweighted mean of regional records. The 2019 baseline pools all four quarters. Elective waits average regional medians. ED and ICU differences use percentage points.',
 });
-export function capacityRouter(db: Store) {
+export function capacityRouter(db: Store, category: AnalyticalCategory) {
   const router = Router();
-  router.use(
-    ['/countries', '/datasets/status', '/workforce', '/capacity', '/recovery'],
-    async (_req, res, next) => {
-      const schema = await db.all(
-        sql`SELECT name FROM sqlite_master WHERE type='table' AND name='release'`,
-      );
-      if (
-        !schema.length ||
-        !(await db.all(sql`SELECT singleton FROM release WHERE singleton=1`)).length
-      ) {
-        res.status(503).json({ error: 'Official dataset awaiting initialization and ingestion.' });
-        return;
-      }
-      next();
-    },
-  );
   router.get('/datasets/status', async (_req, res) => {
     const row = await db.get<{ manifest: string }>(
       sql`SELECT manifest FROM release WHERE singleton=1`,
@@ -70,7 +58,7 @@ export function capacityRouter(db: Store) {
       catalogSchema.parse({
         countries,
         periods: periods.map((p) => p.period),
-        context: context(row.version),
+        context: context(row.version, category),
       }),
     );
   });
@@ -96,8 +84,11 @@ export function capacityRouter(db: Store) {
     res.json({
       country: input.data.country,
       context: {
-        ...context(rows[0].version),
-        source: 'workforce.csv · country.csv',
+        ...context(rows[0].version, category),
+        source:
+          category === 'demo_synthetic'
+            ? 'HealthOptima demonstration generator · annual survey panel'
+            : 'workforce.csv · country.csv',
         method:
           'Unweighted regional annual Q4 surveys; burnout in index points and vacancies in percent.',
       },
@@ -125,13 +116,13 @@ export function capacityRouter(db: Store) {
         FROM capacity c CROSS JOIN release r LEFT JOIN countries n ON n.iso3=c.iso3 WHERE c.iso3=${country} AND c.period<=${period} ORDER BY c.period`);
       const head = rows[0];
       if (!head) {
-        res.status(404).json({ error: 'Country outside the official dataset.' });
+        res.status(404).json({ error: 'Country outside the selected dataset.' });
         return;
       }
       const series = z.array(quarterSchema).parse(rows);
       const scope = {
         country: countrySchema.parse({ iso3: country, name: head.name }),
-        context: context(head.version),
+        context: context(head.version, category),
       };
       if (route === 'recovery') {
         const phases = [...new Set(series.map((q) => q.phase))].map((phase) => ({

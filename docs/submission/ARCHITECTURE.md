@@ -20,9 +20,10 @@ flowchart LR
     Facts --> Snapshot["Versioned official SQLite snapshot"]
     Snapshot --> API["Express capacity and intelligence domains"]
     External["NHS ERIC and WHO/UNICEF JMP releases"] --> Review["Offline provenance and Zod review"]
-    Review --> Hold["Private outputs pending clearance"]
+    Review --> Hold["Private source and analyst outputs"]
+    Review --> Public["Reviewed NHS aggregates and JMP report estimates"]
 ```
 
-The image has code and assets. An approved snapshot is provisioned separately. The runtime performs bounded SQLite queries and does no data downloads or spreadsheet processing. Scenario and supply inputs stay in the browser. The design does not require a second service, hosted database or user account.
+The image has code and assets. Docker bundles the fabricated demo and, when supplied, the checksum-verified official serving snapshot. The runtime performs bounded SQLite queries and does no data downloads or spreadsheet processing. Scenario and supply inputs stay in the browser. The design does not require a second service, hosted database or user account.
 
 [Deployment](DEPLOYMENT.md) · [Repository architecture](../ARCHITECTURE.md)

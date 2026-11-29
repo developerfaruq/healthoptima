@@ -1,10 +1,11 @@
+import { SustainabilityEvidence } from './features/SustainabilityEvidence';
 import { Inventory } from './features/Inventory';
 import { WasteSimulator } from './features/WasteSimulator';
 import { IntelligencePage } from './features/Intelligence';
 import { Executive } from './features/Executive';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { healthSchema, categoryLabels } from '@healthoptima/shared';
+import { healthSchema, categoryLabels, demoNotice, modeResponseSchema } from '@healthoptima/shared';
 import { LazyMotion, domAnimation, MotionConfig, m } from 'motion/react';
 import {
   Activity,
@@ -21,14 +22,16 @@ import {
   Waves,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { getJson } from './features/query';
 
 const sourceNotes = {
+  demo_synthetic: demoNotice,
   official_synthetic:
     'Fictional healthcare regions and simulated performance, spending and workforce records. Source: competition CSVs, 2018–2024.',
   published_estimate:
-    'WHO/UNICEF JMP publishes estimates of facility service coverage. Local extracts are held pending redistribution clearance.',
+    'WHO/UNICEF JMP publishes estimates of facility service coverage. Official mode cites selected global estimates from the licensed 2026 report.',
   observed_external:
-    'NHS ERIC reports estates, waste, water and energy indicators. The local extract retains the reporting scope, units and experimental flags. Redistribution clearance is pending.',
+    'NHS ERIC reports estates, waste, water and energy indicators. Official mode shows selected reviewed results with reporting scope and Open Government Licence attribution.',
   user_operational:
     'Aggregate records supplied by an operator, such as stock quantities, expiry dates and lead times. Public demonstrations require cleared inputs.',
   hypothetical:
@@ -68,9 +71,9 @@ function Evidence() {
       <Card className="panel">
         <h2>Measurement rules</h2>
         <p>
-          Official operations data use one record per fictional region and quarter. Workforce uses
-          one Q4 survey per region and year. Peer series average regions within each country, then
-          give each country equal weight.
+          Operations data use one record per illustrative region and quarter. Workforce uses one Q4
+          survey per region and year. Peer series average regions within each country, then give
+          each country equal weight.
         </p>
         <p>
           Elective waits summarize regional medians. Spending is annualized USD per person. Source
@@ -93,6 +96,11 @@ function Evidence() {
   );
 }
 export function App() {
+  const config = useQuery({
+    queryKey: ['configuration'],
+    queryFn: async ({ signal }) => modeResponseSchema.parse(await getJson('config', signal)),
+    staleTime: Infinity,
+  });
   const hash = useSyncExternalStore(subscribe, () => window.location.hash.slice(1));
   const intelligence = [
     { id: 'recovery', view: 'recovery', title: 'Capacity & recovery', icon: Activity },
@@ -202,6 +210,11 @@ export function App() {
               </span>
               <Status />
             </header>
+            {config.data?.mode === 'demo' && (
+              <div className="demo-notice" role="note">
+                <strong>Demonstration data</strong> <span>{demoNotice}</span>
+              </div>
+            )}
             <main id="content" tabIndex={-1}>
               <m.div
                 key={page}
@@ -216,18 +229,18 @@ export function App() {
                 ) : page === 'inventory' ? (
                   <Inventory />
                 ) : page === 'sustainability' ? (
-                  <>
-                    <h1>Sustainability intelligence</h1>
-                    <Card className="panel">
-                      <h2>External evidence unavailable</h2>
-                      <p>
-                        Competition-use and redistribution clearance is pending for NHS ERIC waste,
-                        reuse, energy and water evidence and WHO/UNICEF JMP facility waste
-                        management and WASH estimates.
-                      </p>
-                      <a href="#resources">Open the intervention simulator</a>
-                    </Card>
-                  </>
+                  config.data?.mode === 'official' ? (
+                    <SustainabilityEvidence />
+                  ) : (
+                    <>
+                      <h1>Sustainability intelligence</h1>
+                      <Card className="panel">
+                        <h2>External evidence available in official mode</h2>
+                        <p>Use the independent demonstration scenario tools here.</p>
+                        <a href="#resources">Open the intervention simulator</a>
+                      </Card>
+                    </>
+                  )
                 ) : page === 'evidence' ? (
                   <Evidence />
                 ) : (
