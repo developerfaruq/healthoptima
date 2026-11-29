@@ -1,4 +1,8 @@
-import { useSyncExternalStore } from 'react';
+import { Inventory } from './features/Inventory';
+import { WasteSimulator } from './features/WasteSimulator';
+import { IntelligencePage } from './features/Intelligence';
+import { Executive } from './features/Executive';
+import { useEffect, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { healthSchema, categoryLabels } from '@healthoptima/shared';
 import { LazyMotion, domAnimation, MotionConfig, m } from 'motion/react';
@@ -6,22 +10,25 @@ import {
   Activity,
   ArrowRight,
   BookOpen,
-  ChevronRight,
-  ClipboardList,
-  Database,
+  Landmark,
+  HeartPulse,
+  UsersRound,
+  Leaf,
+  Package,
   Layers,
   LayoutDashboard,
   PanelTop,
   Waves,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { workflows } from './workflows';
 
 const sourceNotes = {
   official_synthetic:
     'Fictional healthcare regions and simulated performance, spending and workforce records. Source: competition CSVs, 2018–2024.',
+  published_estimate:
+    'WHO/UNICEF JMP publishes estimates of facility service coverage. Local extracts are held pending redistribution clearance.',
   observed_external:
-    'Planned sources include JMP facility indicators, NHS ERIC and WHO waste research. Coverage, reuse terms and competition permission are pending.',
+    'NHS ERIC reports estates, waste, water and energy indicators. The local extract retains the reporting scope, units and experimental flags. Redistribution clearance is pending.',
   user_operational:
     'Aggregate records supplied by an operator, such as stock quantities, expiry dates and lead times. Public demonstrations require cleared inputs.',
   hypothetical:
@@ -58,6 +65,22 @@ function Evidence() {
     <>
       <h1>Evidence guide</h1>
       <p className="intro">Check the origin of a finding before using it in a decision.</p>
+      <Card className="panel">
+        <h2>Measurement rules</h2>
+        <p>
+          Official operations data use one record per fictional region and quarter. Workforce uses
+          one Q4 survey per region and year. Peer series average regions within each country, then
+          give each country equal weight.
+        </p>
+        <p>
+          Elective waits summarize regional medians. Spending is annualized USD per person. Source
+          records lack patient-level and bed-level denominators.
+        </p>
+        <p>
+          Team ImpactForge aligns the waste and inventory workflows with SDG 12, Responsible
+          Consumption and Production.
+        </p>
+      </Card>
       <div className="sources">
         {(Object.keys(sourceNotes) as (keyof typeof sourceNotes)[]).map((key) => (
           <Card className="source-card" key={key}>
@@ -69,64 +92,40 @@ function Evidence() {
     </>
   );
 }
-function Overview() {
-  return (
-    <>
-      <h1>Decision workspace</h1>
-      <p className="intro">Choose the operational question you need to answer.</p>
-      <section className="period" aria-labelledby="period-title">
-        <div className="period-heading">
-          <div>
-            <span className="caption">Official challenge scenario</span>
-            <h2 id="period-title">Pandemic shock &amp; recovery</h2>
-          </div>
-          <span className="year">2018 – 2024</span>
-        </div>
-        <div className="phases">
-          {[
-            ['Pre-pandemic', '2018 Q1 – 2020 Q1'],
-            ['Acute pandemic', '2020 Q2 – 2021 Q3'],
-            ['Recovery', '2021 Q4 – 2022 Q4'],
-            ['Post-pandemic', '2023 Q1 – 2024 Q4'],
-          ].map(([name, range]) => (
-            <div key={name}>
-              <strong>{name}</strong>
-              <small>{range}</small>
-            </div>
-          ))}
-        </div>
-        <span className="period-source">
-          <Database size={14} /> Synthetic official challenge data · date.csv
-        </span>
-      </section>
-      <h2 className="group-heading">Decision pathways</h2>
-      <div className="pathways">
-        {workflows.map((w) => (
-          <a className="path" key={w.id} href={'#' + w.id}>
-            <div className={'symbol ' + w.id}>
-              <w.icon size={21} />
-            </div>
-            <div>
-              <small>{w.owner}</small>
-              <h3>{w.title}</h3>
-              <p>{w.question}</p>
-            </div>
-            <ChevronRight className="arrow" size={17} />
-          </a>
-        ))}
-      </div>
-    </>
-  );
-}
 export function App() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash.slice(1));
-  const selected = workflows.find((w) => w.id === hash);
-  const page = selected?.id ?? (hash === 'evidence' ? hash : 'overview');
+  const intelligence = [
+    { id: 'recovery', view: 'recovery', title: 'Capacity & recovery', icon: Activity },
+    { id: 'benchmark', view: 'benchmark', title: 'Country benchmarking', icon: Landmark },
+    { id: 'expenditure', view: 'expenditure', title: 'Expenditure intelligence', icon: Landmark },
+    { id: 'workforce', view: 'workforce', title: 'Workforce intelligence', icon: UsersRound },
+    { id: 'disease', view: 'disease', title: 'Disease trends', icon: HeartPulse },
+  ] as const;
   const navigation = [
-    { id: 'overview', title: 'Workspace overview', icon: LayoutDashboard },
-    ...workflows,
-    { id: 'evidence', title: 'Evidence guide', icon: BookOpen },
-  ];
+    [
+      'Healthcare intelligence',
+      [{ id: 'overview', title: 'Executive overview', icon: LayoutDashboard }, ...intelligence],
+    ],
+    [
+      'Resource optimization',
+      [
+        { id: 'sustainability', title: 'Sustainability intelligence', icon: Leaf },
+        { id: 'resources', title: 'Intervention simulator', icon: Activity },
+        { id: 'inventory', title: 'Inventory review', icon: Package },
+      ],
+    ],
+    ['Reporting', [{ id: 'evidence', title: 'Evidence & methodology', icon: BookOpen }]],
+  ] as const;
+  const requested = hash === 'capacity' ? 'recovery' : hash;
+  const page = navigation.some(([, items]) => items.some((n) => n.id === requested))
+    ? requested
+    : 'overview';
+  const selected = intelligence.find((item) => item.id === page);
+  useEffect(() => {
+    if (!hash) return;
+    window.scrollTo(0, 0);
+    document.getElementById('content')?.focus({ preventScroll: true });
+  }, [hash]);
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
@@ -148,20 +147,47 @@ export function App() {
               </span>
               HealthOptima
             </a>
-            <div className="nav-label">Workspace</div>
+            <label className="mobile-navigation">
+              Workspace
+              <select
+                value={page}
+                onChange={(event) => {
+                  window.location.hash = event.target.value;
+                }}
+              >
+                {navigation.map(([label, items]) => (
+                  <optgroup label={label} key={label}>
+                    {items.map((item) => (
+                      <option value={item.id} key={item.id}>
+                        {item.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
             <nav aria-label="Workspace">
-              {navigation.map((n) => (
-                <a key={n.id} href={'#' + n.id} aria-current={page === n.id ? 'page' : undefined}>
-                  <n.icon size={17} />
-                  {n.title}
-                </a>
+              {navigation.map(([label, items]) => (
+                <div className="nav-group" key={label}>
+                  <div className="nav-label">{label}</div>
+                  {items.map((n) => (
+                    <a
+                      key={n.id}
+                      href={'#' + n.id}
+                      aria-current={page === n.id ? 'page' : undefined}
+                    >
+                      <n.icon size={17} />
+                      {n.title}
+                    </a>
+                  ))}
+                </div>
               ))}
             </nav>
             <div className="team">
               <Activity size={20} />
               <div>
-                <strong>ImpactForge</strong>
-                <small>Engineering a sustainable future</small>
+                <strong>Team ImpactForge</strong>
+                <small>10Alytics Global Hackathon</small>
               </div>
             </div>
           </aside>
@@ -169,7 +195,10 @@ export function App() {
             <header>
               <span>
                 <PanelTop size={16} />
-                Operations intelligence
+                <span className="workspace-title">Operations intelligence</span>
+                <span className="sdg-label" title="Responsible consumption and production">
+                  SDG 12
+                </span>
               </span>
               <Status />
             </header>
@@ -181,37 +210,28 @@ export function App() {
                 transition={{ duration: 0.16 }}
               >
                 {selected ? (
+                  <IntelligencePage view={selected.view} title={selected.title} />
+                ) : page === 'resources' ? (
+                  <WasteSimulator />
+                ) : page === 'inventory' ? (
+                  <Inventory />
+                ) : page === 'sustainability' ? (
                   <>
-                    <a href="#overview" className="back">
-                      Workspace overview
-                    </a>
-                    <h1>{selected.title}</h1>
-                    <p className="intro">{selected.question}</p>
-                    <Card className="detail">
-                      <span className="caption">{selected.owner}</span>
-                      <h2>Decision workflow</h2>
-                      <ol>
-                        {selected.steps.map((step) => (
-                          <li key={step}>{step}</li>
-                        ))}
-                      </ol>
-                      <h3>Evidence needed</h3>
-                      <p>{selected.evidence}</p>
-                      <h3>Interpretation</h3>
-                      <p>{selected.limitation}</p>
-                    </Card>
-                    <Card className="empty">
-                      <ClipboardList size={23} />
-                      <div>
-                        <h3>Awaiting reviewed findings</h3>
-                        <p>Results will appear after an analyst import has been reviewed.</p>
-                      </div>
+                    <h1>Sustainability intelligence</h1>
+                    <Card className="panel">
+                      <h2>External evidence unavailable</h2>
+                      <p>
+                        Competition-use and redistribution clearance is pending for NHS ERIC waste,
+                        reuse, energy and water evidence and WHO/UNICEF JMP facility waste
+                        management and WASH estimates.
+                      </p>
+                      <a href="#resources">Open the intervention simulator</a>
                     </Card>
                   </>
                 ) : page === 'evidence' ? (
                   <Evidence />
                 ) : (
-                  <Overview />
+                  <Executive />
                 )}
                 {page !== 'evidence' && (
                   <a href="#evidence" className="guide">

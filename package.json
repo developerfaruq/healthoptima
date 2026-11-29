@@ -7,14 +7,19 @@
     "node": ">=22.13.0 <23"
   },
   "scripts": {
-    "dev": "pnpm --filter @healthoptima/shared build && pnpm -r --parallel --if-present dev",
+    "dev": "node scripts/check-dev-ports.mjs && pnpm --filter @healthoptima/shared build && pnpm -r --parallel --if-present dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm --filter @healthoptima/shared build && pnpm -r typecheck && tsc -p tests/tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "pnpm --filter @healthoptima/shared build && vitest run",
-    "start": "pnpm --filter @healthoptima/api start"
+    "start": "pnpm --filter @healthoptima/api start",
+    "db:init": ".venv/bin/python analysis/scripts/official.py init",
+    "data:ingest": ".venv/bin/python analysis/scripts/official.py ingest",
+    "data:status": ".venv/bin/python analysis/scripts/official.py status",
+    "data:external": "python3 analysis/scripts/external.py",
+    "analyst:validate": "python3 analysis/scripts/validate_submission.py"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",

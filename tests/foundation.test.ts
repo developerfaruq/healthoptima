@@ -22,7 +22,13 @@ describe('service boundary', () => {
     const app = createApp(async () => {});
     const spec = await request(app).get('/api/openapi.json').expect(200);
     expect(spec.body.paths['/api/health'].get.responses).toHaveProperty('503');
-    await request(app).get('/api/other').expect(404);
+    await request(app).get('/api/health/ready').expect(503);
+    await request(app).get('/api/other').expect('X-Content-Type-Options', 'nosniff').expect(404);
+    await request(createApp(async () => {}, '/missing-static-root'))
+      .get('/api/health')
+      .expect('X-Frame-Options', 'DENY')
+      .expect('Content-Security-Policy', /frame-ancestors 'none'/)
+      .expect(200);
   });
   it('validates environment at startup', () => {
     expect(readEnv({}).PORT).toBe(3100);

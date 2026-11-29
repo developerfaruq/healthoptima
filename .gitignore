@@ -83,3 +83,7 @@ service-account*.json
 # Organizer-supplied materials awaiting redistribution clearance.
 /docs/CHALLENGE_BRIEF.docx
 /docs/DATA_DICTIONARY.md
+
+# Reviewed aggregate handoff tables and the fabricated tutorial example.
+!/analysis/templates/decision/observations.csv
+!/analysis/contributions/*/*/observations.csv

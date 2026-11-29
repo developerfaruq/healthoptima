@@ -1,0 +1,30 @@
+{
+  "data_provenance": "official_synthetic",
+  "additional_simulated_records_generated": false,
+  "task_a": {
+    "acute_icu_change_pp": 9.652503417069568,
+    "acute_ed_change_pp": -4.4339315639404475,
+    "acute_wait_change_weeks": 5.304383196402609,
+    "acute_excess_mortality_change": 29.062153696002525
+  },
+  "task_b": {
+    "doctor_change_per_1000": 0.08389113703215312,
+    "nurse_change_per_1000": 0.26548135713561294,
+    "vacancy_change_pp": 1.7164793589613545,
+    "burnout_change_points": 5.050630571051833
+  },
+  "task_c": {
+    "spend_ed_correlation": 0.4011496927680944,
+    "spend_wait_correlation": -0.34872068256334765,
+    "spend_mortality_correlation": 0.3263240266229025
+  },
+  "task_d": {
+    "highest_pressure_country": "United Kingdom",
+    "highest_pressure_index": 1.3237900736589645
+  },
+  "task_e": {
+    "post_ed_gap_pp": -12.977037320947588,
+    "post_wait_gap_weeks": 3.1644630295499887,
+    "post_excess_mortality_gap": 10.571146738738435
+  }
+}

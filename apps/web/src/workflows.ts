@@ -50,7 +50,7 @@ export const workflows = [
   },
   {
     id: 'resources',
-    title: 'Resource stewardship',
+    title: 'Waste simulator',
     icon: Leaf,
     owner: 'Sustainability officer',
     question: 'Which resource-saving action can we quantify?',

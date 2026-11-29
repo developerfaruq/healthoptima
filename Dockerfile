@@ -27,4 +27,5 @@ COPY --from=build /app/apps/web/dist ./apps/web/dist
 COPY --from=build /app/packages/shared/dist ./packages/shared/dist
 USER node
 EXPOSE 3100
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s CMD ["node","-e","fetch('http://127.0.0.1:'+process.env.PORT+'/api/health/ready').then(response=>{if(!response.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
 CMD ["node","--max-old-space-size=192","apps/api/dist/server.js"]
